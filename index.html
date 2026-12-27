@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서 대위의 방 — 3D 복셀 디오라마 위젯</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.0/dist/galmuri.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: transparent;
+      --border-red: #ff0000;
+      --fg: #ffffff;
+      --font-pixel: 'Galmuri11', 'Galmuri9', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0d0e11;
+      color: var(--fg);
+      font-family: var(--font-pixel);
+      overflow: hidden;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #canvasContainer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvasContainer:active {
+      cursor: grabbing;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Minimal Corner Title Badge */
+    .room-badge {
+      position: fixed;
+      left: 14px;
+      top: 14px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 2px solid var(--border-red);
+      padding: 6px 10px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .room-badge .title {
+      font-size: 12px;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .room-badge .sub {
+      font-size: 9px;
+      color: #bdbdbd;
+      margin-top: 2px;
+    }
+
+    /* Minimal Bottom Controls */
+    .controls-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 2px solid var(--border-red);
+      padding: 5px 8px;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1.5px solid #444;
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-red);
+      background: rgba(255, 0, 0, 0.2);
+    }
+
+    .ctrl-btn.active {
+      border-color: var(--border-red);
+      background: var(--border-red);
+      color: #ffffff;
+    }
+
+    @media (max-width: 480px) {
+      .room-badge { left: 8px; top: 8px; padding: 4px 7px; }
+      .room-badge .title { font-size: 10.5px; }
+      .ctrl-btn { font-size: 9px; padding: 3px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvasContainer" role="img" aria-label="서 대위 방 3D 복셀 디오라마 — 마우스 드래그로 360도 회전, 휠로 확대 및 축소"></div>
+
+  <div class="room-badge">
+    <div class="title">■ ROOM 631 · SEO</div>
+    <div class="sub">드래그: 360° 회전 · 휠: 확대/축소</div>
+  </div>
+
+  <nav class="controls-bar" aria-label="뷰 컨트롤">
+    <button type="button" class="ctrl-btn active" id="autoRotateBtn">자동 회전</button>
+    <button type="button" class="ctrl-btn active" id="lampBtn">조명 ON</button>
+    <button type="button" class="ctrl-btn" id="resetBtn">시점 초기화</button>
+  </nav>
+
+  <script>
+    function initRoom() {
+      const container = document.getElementById('canvasContainer');
+      const autoRotateBtn = document.getElementById('autoRotateBtn');
+      const lampBtn = document.getElementById('lampBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function showFallback(msg) {
+        container.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;font-family:'Galmuri11',monospace;font-size:12px;line-height:1.7;"><div><div style="color:#ff0000;margin-bottom:8px;">■ 3D 뷰어 로딩 실패</div>${msg}</div></div>`;
+      }
+
+      if (typeof THREE === 'undefined') {
+        showFallback('Three.js 라이브러리를 불러오지 못했어요.<br/>잠시 후 새로고침하거나 HTML을 직접 열어 확인해줘.');
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: false,
+          failIfMajorPerformanceCaveat: false
+        });
+      } catch (err) {
+        showFallback('현재 브라우저 환경에서 WebGL(3D)이 비활성화되어 있어요.<br/>GitHub Pages 링크를 새 탭이나 노션에서 열면 정상 작동해!');
+        return;
+      }
+
+      // Scene & Camera
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0d0e11);
+
+      const initW = Math.max(1, container.clientWidth || window.innerWidth || 800);
+      const initH = Math.max(1, container.clientHeight || window.innerHeight || 600);
+      const camera = new THREE.PerspectiveCamera(34, initW / initH, 0.1, 100);
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(initW, initH);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      // Orbit state (pure inline controls — zero external plugin dependency)
+      const DEFAULT_TARGET = new THREE.Vector3(0, 1.35, 0);
+      let target = DEFAULT_TARGET.clone();
+      let spherical = { radius: 13.8, theta: Math.PI * 0.25, phi: Math.PI * 0.34 };
+      let targetSpherical = { ...spherical };
+      let autoRotate = true;
+      let lightsOn = true;
+      let isDragging = false;
+      let prevPointer = { x: 0, y: 0 };
+
+      function updateCameraFromSpherical() {
+        const sinPhi = Math.sin(spherical.phi);
+        camera.position.set(
+          target.x + spherical.radius * sinPhi * Math.sin(spherical.theta),
+          target.y + spherical.radius * Math.cos(spherical.phi),
+          target.z + spherical.radius * sinPhi * Math.cos(spherical.theta)
+        );
+        camera.lookAt(target);
+      }
+
+      // Reusable crisp voxel box builder
+      const boxGeoCache = {};
+      function vox(w, h, d, color, x, y, z, opts = {}) {
+        const key = `${w}_${h}_${d}`;
+        if (!boxGeoCache[key]) boxGeoCache[key] = new THREE.BoxGeometry(w, h, d);
+        const mat = opts.material || new THREE.MeshStandardMaterial({
+          color,
+          roughness: opts.roughness !== undefined ? opts.roughness : 0.78,
+          metalness: opts.metalness !== undefined ? opts.metalness : 0.08,
+          emissive: opts.emissive !== undefined ? opts.emissive : 0x000000,
+          emissiveIntensity: opts.emissiveIntensity || 0,
+          transparent: !!opts.transparent,
+          opacity: opts.opacity !== undefined ? opts.opacity : 1
+        });
+        const mesh = new THREE.Mesh(boxGeoCache[key], mat);
+        mesh.position.set(x, y, z);
+        if (opts.rx) mesh.rotation.x = opts.rx;
+        if (opts.ry) mesh.rotation.y = opts.ry;
+        if (opts.rz) mesh.rotation.z = opts.rz;
+        mesh.castShadow = opts.castShadow !== false;
+        mesh.receiveShadow = opts.receiveShadow !== false;
+        return mesh;
+      }
+
+      // Root Diorama Group
+      const room = new THREE.Group();
+      scene.add(room);
+
+      // ─── 1. Base Slab & Concrete Walls (NO door, NO exit sign!) ───
+      // Thick diorama base
+      room.add(vox(6.4, 0.36, 6.4, 0x26282e, 0, -0.18, 0, { roughness: 0.92 }));
+      room.add(vox(6.6, 0.14, 6.6, 0x181a1e, 0, -0.43, 0, { roughness: 0.95 }));
+
+      // Checkered weathered concrete floor tiles
+      for (let ix = -3; ix < 3; ix++) {
+        for (let iz = -3; iz < 3; iz++) {
+          const isAlt = (ix + iz) % 2 === 0;
+          room.add(vox(0.98, 0.03, 0.98, isAlt ? 0x3b3e42 : 0x35383c, ix + 0.5, 0.015, iz + 0.5, {
+            roughness: 0.95,
+            castShadow: false
+          }));
+        }
+      }
+
+      // Back wall (-Z) & Left wall (-X) — cutaway diorama corner
+      const wallBack = vox(6.4, 3.8, 0.28, 0x45494e, 0, 1.9, -3.06, { roughness: 0.94 });
+      const wallLeft = vox(0.28, 3.8, 6.4, 0x3d4146, -3.06, 1.9, 0, { roughness: 0.94 });
+      room.add(wallBack, wallLeft);
+
+      // Darker wainscoting / baseboards
+      room.add(vox(6.14, 0.28, 0.08, 0x292b2f, 0.14, 0.14, -2.88, { roughness: 0.9 }));
+      room.add(vox(0.08, 0.28, 6.14, 0x25272b, -2.88, 0.14, 0.14, { roughness: 0.9 }));
+
+      // Subtle concrete wall panel seams & pipes (no door, no exit sign)
+      room.add(vox(5.9, 0.08, 0.08, 0x2e3136, 0.1, 3.68, -2.88, { metalness: 0.4, roughness: 0.6 }));
+      room.add(vox(0.08, 0.08, 5.9, 0x2b2e33, -2.88, 3.68, 0.1, { metalness: 0.4, roughness: 0.6 }));
+      room.add(vox(0.10, 0.10, 5.8, 0x52575e, -2.84, 3.35, 0.05, { metalness: 0.65, roughness: 0.35 }));
+      room.add(vox(5.6, 0.10, 0.10, 0x5a5f66, 0.05, 3.35, -2.84, { metalness: 0.65, roughness: 0.35 }));
+
+      // ─── 2. Beach Poster Collage on Back Wall ───
+      function makePosterTexture(variant) {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 84;
+        const g = c.getContext('2d');
+        if (variant === 0) {
+          // Sunny ocean beach
+          g.fillStyle = '#7ec8e8'; g.fillRect(0, 0, 64, 38);
+          g.fillStyle = '#fff5c2'; g.fillRect(42, 8, 12, 12);
+          g.fillStyle = '#2d8db8'; g.fillRect(0, 38, 64, 22);
+          g.fillStyle = '#70c4db'; g.fillRect(0, 38, 64, 5);
+          g.fillStyle = '#e8cf9b'; g.fillRect(0, 60, 64, 24);
+          g.fillStyle = '#ffffff'; g.fillRect(8, 58, 22, 3);
+        } else if (variant === 1) {
+          // Sunset palm beach
+          g.fillStyle = '#f28b66'; g.fillRect(0, 0, 64, 26);
+          g.fillStyle = '#f7be79'; g.fillRect(0, 26, 64, 16);
+          g.fillStyle = '#ffe9a8'; g.fillRect(22, 22, 20, 14);
+          g.fillStyle = '#2a5d7c'; g.fillRect(0, 42, 64, 22);
+          g.fillStyle = '#d4b27f'; g.fillRect(0, 64, 64, 20);
+          g.fillStyle = '#1b2833'; g.fillRect(10, 30, 5, 36);
+          g.fillRect(4, 24, 16, 5); g.fillRect(12, 28, 14, 4);
+        } else {
+          // Postcard snapshot
+          g.fillStyle = '#f0ede6'; g.fillRect(0, 0, 64, 84);
+          g.fillStyle = '#5bb5d5'; g.fillRect(6, 6, 52, 36);
+          g.fillStyle = '#e3cc98'; g.fillRect(6, 42, 52, 24);
+          g.fillStyle = '#b9d6dc'; g.fillRect(6, 38, 52, 5);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.magFilter = THREE.NearestFilter;
+        tex.minFilter = THREE.NearestFilter;
+        return tex;
+      }
+
+      const posterGroup = new THREE.Group();
+      const p1 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.03), new THREE.MeshStandardMaterial({ map: makePosterTexture(0), roughness: 0.7 }));
+      p1.position.set(0.35, 2.38, -2.90);
+      p1.rotation.z = -0.04;
+      const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.0, 0.03), new THREE.MeshStandardMaterial({ map: makePosterTexture(1), roughness: 0.7 }));
+      p2.position.set(1.22, 2.15, -2.89);
+      p2.rotation.z = 0.06;
+      const p3 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.72, 0.03), new THREE.MeshStandardMaterial({ map: makePosterTexture(2), roughness: 0.7 }));
+      p3.position.set(0.75, 1.62, -2.88);
+      p3.rotation.z = -0.05;
+      posterGroup.add(p1, p2, p3);
+      // Tape strips on posters
+      posterGroup.add(vox(0.22, 0.07, 0.04, 0xd8d0b8, 0.35, 2.98, -2.87, { rz: 0.12 }));
+      posterGroup.add(vox(0.20, 0.07, 0.04, 0xd8d0b8, 1.22, 2.63, -2.86, { rz: -0.1 }));
+      room.add(posterGroup);
+
+      // ─── 3. Server Cabinet + Blinking LEDs + Blue Tarp ───
+      const serverGroup = new THREE.Group();
+      // Main tall dark metal rack (back-left corner)
+      serverGroup.add(vox(1.18, 2.65, 0.92, 0x1e2228, -2.18, 1.325, -2.18, { metalness: 0.5, roughness: 0.52 }));
+      // Rack face recessed panels
+      for (let i = 0; i < 6; i++) {
+        serverGroup.add(vox(0.98, 0.32, 0.06, 0x2b3038, -2.18, 0.42 + i * 0.39, -1.70, { metalness: 0.45, roughness: 0.55 }));
+        // Tiny grill lines
+        serverGroup.add(vox(0.68, 0.08, 0.07, 0x15181c, -2.26, 0.42 + i * 0.39, -1.69));
+      }
+      // Blinking Server LEDs
+      const serverLeds = [];
+      const ledColors = [0x47ff7d, 0xffae33, 0xff3b3b, 0x47ff7d, 0x3bd8ff, 0xffae33];
+      for (let i = 0; i < 6; i++) {
+        const ledMat = new THREE.MeshStandardMaterial({
+          color: ledColors[i],
+          emissive: ledColors[i],
+          emissiveIntensity: 1.5
+        });
+        const led = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), ledMat);
+        led.position.set(-1.82, 0.42 + i * 0.39, -1.67);
+        serverGroup.add(led);
+        serverLeds.push({ mat: ledMat, phase: i * 1.4, base: ledColors[i] });
+      }
+      room.add(serverGroup);
+
+      // Blue Tarp draped over top-side of server & crate
+      const tarpMat = new THREE.MeshStandardMaterial({ color: 0x2563a6, roughness: 0.62, metalness: 0.05 });
+      room.add(vox(1.26, 0.14, 1.00, 0x2563a6, -2.18, 2.71, -2.18, { material: tarpMat }));
+      room.add(vox(1.24, 0.56, 0.10, 0x205796, -2.18, 2.40, -1.67, { rx: -0.14 }));
+      room.add(vox(0.10, 0.72, 0.96, 0x2a6fb8, -1.55, 2.34, -2.18, { rz: 0.12 }));
+      // Folded blue tarp bundle on floor beside rack
+      room.add(vox(0.92, 0.46, 0.72, 0x4f4334, -2.28, 0.23, -1.05, { roughness: 0.9 })); // ammo crate
+      room.add(vox(0.98, 0.12, 0.78, 0x245e9e, -2.28, 0.51, -1.05, { roughness: 0.6 }));
+
+      // ─── 4. Radio Shelf + Vintage Radio + Snow Globe + Megaphone ───
+      const shelfGroup = new THREE.Group();
+      // Wall-mounted shelf on left wall
+      shelfGroup.add(vox(0.76, 0.10, 2.2, 0x6b5038, -2.54, 1.78, 0.15, { roughness: 0.85 }));
+      // Metal brackets
+      shelfGroup.add(vox(0.55, 0.26, 0.08, 0x24272c, -2.62, 1.60, -0.72, { metalness: 0.6 }));
+      shelfGroup.add(vox(0.55, 0.26, 0.08, 0x24272c, -2.62, 1.60, 1.02, { metalness: 0.6 }));
+
+      // Military Radio Transceiver
+      shelfGroup.add(vox(0.46, 0.34, 0.68, 0x3b4436, -2.50, 2.00, -0.35, { roughness: 0.68, metalness: 0.35 }));
+      shelfGroup.add(vox(0.06, 0.18, 0.28, 0x20261d, -2.25, 2.03, -0.45));
+      shelfGroup.add(vox(0.05, 0.09, 0.18, 0x7bff84, -2.25, 2.08, -0.18, { emissive: 0x45d653, emissiveIntensity: 0.9 })); // tiny green dial
+      // Antenna on radio
+      shelfGroup.add(vox(0.04, 0.82, 0.04, 0x1b1d20, -2.55, 2.52, -0.60, { metalness: 0.8 }));
+
+      // Snow Globe (glass dome + snow base + tiny cabin inside + falling snow particles!)
+      const globeBase = vox(0.30, 0.10, 0.30, 0x5c3c24, -2.44, 1.88, 0.35, { roughness: 0.6 });
+      const globeSnow = vox(0.24, 0.06, 0.24, 0xf2f6fa, -2.44, 1.95, 0.35, { roughness: 0.9 });
+      const globeTree = vox(0.08, 0.14, 0.08, 0x2e6f4a, -2.44, 2.04, 0.35);
+      const globeGlass = new THREE.Mesh(
+        new THREE.BoxGeometry(0.30, 0.30, 0.30),
+        new THREE.MeshStandardMaterial({
+          color: 0xdff4ff,
+          transparent: true,
+          opacity: 0.36,
+          roughness: 0.15,
+          metalness: 0.1
+        })
+      );
+      globeGlass.position.set(-2.44, 2.09, 0.35);
+      shelfGroup.add(globeBase, globeSnow, globeTree, globeGlass);
+
+      // Tiny voxel snowflakes inside globe
+      const snowFlakes = [];
+      for (let i = 0; i < 6; i++) {
+        const flake = vox(0.03, 0.03, 0.03, 0xffffff, -2.44 + (Math.random() - 0.5) * 0.18, 2.0 + Math.random() * 0.2, 0.35 + (Math.random() - 0.5) * 0.18, {
+          emissive: 0xffffff, emissiveIntensity: 0.4, castShadow: false
+        });
+        shelfGroup.add(flake);
+        snowFlakes.push(flake);
+      }
+
+      // Megaphone (red & white blocky bullhorn on shelf)
+      const megaGroup = new THREE.Group();
+      megaGroup.position.set(-2.42, 1.98, 0.88);
+      megaGroup.rotation.y = 0.55;
+      megaGroup.add(vox(0.28, 0.16, 0.16, 0xe8e6e0, 0, 0, 0));
+      megaGroup.add(vox(0.18, 0.24, 0.24, 0xd93838, 0.18, 0, 0));
+      megaGroup.add(vox(0.10, 0.30, 0.30, 0xc82b2b, 0.28, 0, 0));
+      megaGroup.add(vox(0.08, 0.20, 0.08, 0x2a2c30, -0.06, -0.14, 0, { rz: 0.22 }));
+      shelfGroup.add(megaGroup);
+      room.add(shelfGroup);
+
+      // ─── 5. Safe + Liquor Bottles on Top ───
+      const safeGroup = new THREE.Group();
+      safeGroup.add(vox(0.95, 1.02, 0.85, 0x2b3036, 1.95, 0.51, -2.18, { metalness: 0.65, roughness: 0.48 }));
+      safeGroup.add(vox(0.80, 0.86, 0.06, 0x353b42, 1.95, 0.51, -1.74, { metalness: 0.68, roughness: 0.42 }));
+      // Dial & handle
+      safeGroup.add(vox(0.20, 0.20, 0.08, 0x16191c, 1.95, 0.62, -1.70, { metalness: 0.8 }));
+      safeGroup.add(vox(0.10, 0.10, 0.10, 0xb8c0c8, 1.95, 0.62, -1.68, { metalness: 0.9 }));
+      safeGroup.add(vox(0.18, 0.06, 0.08, 0xc2c8ce, 2.20, 0.48, -1.70, { metalness: 0.85 }));
+
+      // Liquor Bottles on top of safe
+      const bottleSpecs = [
+        { x: 1.72, z: -2.18, h: 0.46, col: 0x2f6b3a, cap: 0xd4b255 }, // green bottle
+        { x: 1.96, z: -2.30, h: 0.52, col: 0x8f4e22, cap: 0x222222 }, // amber whiskey
+        { x: 2.18, z: -2.10, h: 0.38, col: 0x3c4d32, cap: 0xcccccc }, // short bottle
+        { x: 1.84, z: -1.96, h: 0.40, col: 0xb06b2e, cap: 0x1a1a1a }  // tipped/front bottle
+      ];
+      bottleSpecs.forEach(b => {
+        safeGroup.add(vox(0.16, b.h * 0.65, 0.16, b.col, b.x, 1.02 + (b.h * 0.65) / 2, b.z, { roughness: 0.25, metalness: 0.12 }));
+        safeGroup.add(vox(0.08, b.h * 0.35, 0.08, b.col, b.x, 1.02 + b.h * 0.65 + (b.h * 0.35) / 2, b.z, { roughness: 0.25 }));
+        safeGroup.add(vox(0.09, 0.06, 0.09, b.cap, b.x, 1.02 + b.h + 0.03, b.z));
+      });
+      // Small glass tumbler
+      safeGroup.add(vox(0.12, 0.12, 0.12, 0xd8ecf5, 2.22, 1.08, -1.92, { transparent: true, opacity: 0.55, roughness: 0.1 }));
+      room.add(safeGroup);
+
+      // ─── 6. Olive Folding Chair + Floor Standing Lamp + Plastic Curtain ───
+      // Olive Folding Chair (center-right cozy spot)
+      const chair = new THREE.Group();
+      chair.position.set(0.35, 0, -0.35);
+      chair.rotation.y = -0.52;
+      // Legs
+      chair.add(vox(0.07, 0.62, 0.07, 0x22252a, -0.34, 0.31, -0.30, { metalness: 0.6 }));
+      chair.add(vox(0.07, 0.62, 0.07, 0x22252a, 0.34, 0.31, -0.30, { metalness: 0.6 }));
+      chair.add(vox(0.07, 0.62, 0.07, 0x22252a, -0.34, 0.31, 0.30, { metalness: 0.6 }));
+      chair.add(vox(0.07, 0.62, 0.07, 0x22252a, 0.34, 0.31, 0.30, { metalness: 0.6 }));
+      // Seat & backrest (olive green canvas)
+      chair.add(vox(0.76, 0.10, 0.66, 0x5c6642, 0, 0.62, 0, { roughness: 0.9 }));
+      chair.add(vox(0.76, 0.58, 0.10, 0x525b3a, 0, 1.02, -0.29, { rx: -0.14, roughness: 0.9 }));
+      // Armrests
+      chair.add(vox(0.10, 0.07, 0.66, 0x454d31, -0.38, 0.88, 0));
+      chair.add(vox(0.10, 0.07, 0.66, 0x454d31, 0.38, 0.88, 0));
+      room.add(chair);
+
+      // Floor Standing Lamp next to chair
+      const lamp = new THREE.Group();
+      lamp.position.set(1.42, 0, -0.65);
+      lamp.add(vox(0.56, 0.08, 0.56, 0x26292e, 0, 0.04, 0, { metalness: 0.65 }));
+      lamp.add(vox(0.08, 2.38, 0.08, 0x353940, 0, 1.24, 0, { metalness: 0.7 }));
+      const shadeMat = new THREE.MeshStandardMaterial({
+        color: 0xf5dfb0,
+        emissive: 0xffb85c,
+        emissiveIntensity: 0.95,
+        roughness: 0.75
+      });
+      const shade = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.44, 0.68), shadeMat);
+      shade.position.set(0, 2.48, 0);
+      lamp.add(shade);
+      room.add(lamp);
+
+      // Translucent Plastic Curtain / Tarp Sheet hanging softly above seating nook
+      const plasticMat = new THREE.MeshStandardMaterial({
+        color: 0xdcebf2,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.25,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+      // Mount plastic tarp curtain neatly on left-back corner pipe near server rack
+      const curtain1 = new THREE.Mesh(new THREE.BoxGeometry(2.45, 2.2, 0.03), plasticMat);
+      curtain1.position.set(0.45, 2.24, -1.78);
+      curtain1.rotation.x = 0.04;
+      room.add(curtain1);
+      // Horizontal rod + vertical support brackets anchoring to back wall
+      room.add(vox(2.6, 0.06, 0.06, 0x555b62, 0.45, 3.35, -1.78, { metalness: 0.7 }));
+      room.add(vox(0.06, 0.06, 1.12, 0x454a52, -0.78, 3.35, -2.32, { metalness: 0.7 }));
+      room.add(vox(0.06, 0.06, 1.12, 0x454a52, 1.68, 3.35, -2.32, { metalness: 0.7 }));
+
+      // ─── 7. Red Camping Lantern (on small wooden crate near front-left) ───
+      room.add(vox(0.68, 0.42, 0.62, 0x624932, -0.95, 0.21, 1.35, { roughness: 0.92 }));
+      const lantern = new THREE.Group();
+      lantern.position.set(-0.95, 0.42, 1.35);
+      lantern.add(vox(0.30, 0.09, 0.30, 0xc92c2c, 0, 0.045, 0, { roughness: 0.45 })); // bottom base
+      const lanternGlassMat = new THREE.MeshStandardMaterial({
+        color: 0xffd28a,
+        emissive: 0xff8c2b,
+        emissiveIntensity: 1.5,
+        roughness: 0.2
+      });
+      const lanternCore = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.22), lanternGlassMat);
+      lanternCore.position.set(0, 0.22, 0);
+      lantern.add(lanternCore);
+      lantern.add(vox(0.32, 0.09, 0.32, 0xc92c2c, 0, 0.39, 0, { roughness: 0.45 })); // top cap
+      lantern.add(vox(0.18, 0.06, 0.05, 0x202226, 0, 0.47, 0, { metalness: 0.8 })); // handle
+      room.add(lantern);
+
+      // Subtle weathered rug under chair
+      room.add(vox(2.5, 0.04, 2.2, 0x523b38, 0.35, 0.035, 0.15, { roughness: 0.96, castShadow: false }));
+      room.add(vox(2.1, 0.045, 1.8, 0x634843, 0.35, 0.038, 0.15, { roughness: 0.96, castShadow: false }));
+
+      // ─── Lighting Setup ───
+      const ambientLight = new THREE.AmbientLight(0x8a95aa, 0.55);
+      scene.add(ambientLight);
+
+      const hemiLight = new THREE.HemisphereLight(0x9fb0cc, 0x2b2420, 0.45);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xcfe0ff, 0.65);
+      dirLight.position.set(6, 11, 7);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 2;
+      dirLight.shadow.camera.far = 26;
+      dirLight.shadow.camera.left = -6;
+      dirLight.shadow.camera.right = 6;
+      dirLight.shadow.camera.top = 6;
+      dirLight.shadow.camera.bottom = -6;
+      scene.add(dirLight);
+
+      // Floor lamp warm point light
+      const lampLight = new THREE.PointLight(0xffb964, 2.4, 9.5, 1.6);
+      lampLight.position.set(1.38, 2.38, -0.58);
+      lampLight.castShadow = true;
+      scene.add(lampLight);
+
+      // Red camping lantern warm orange glow
+      const lanternLight = new THREE.PointLight(0xff7d2b, 1.85, 6.2, 1.8);
+      lanternLight.position.set(-0.95, 0.85, 1.35);
+      scene.add(lanternLight);
+
+      // Subtle cool server rack accent light
+      const serverGlow = new THREE.PointLight(0x3a8fff, 0.65, 4.5, 1.8);
+      serverGlow.position.set(-1.55, 1.55, -1.45);
+      scene.add(serverGlow);
+
+      // ─── Pointer / Touch / Wheel Controls ───
+      container.addEventListener('pointerdown', e => {
+        isDragging = true;
+        autoRotate = false;
+        autoRotateBtn.classList.remove('active');
+        prevPointer = { x: e.clientX, y: e.clientY };
+        container.setPointerCapture(e.pointerId);
+      });
+
+      container.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        prevPointer = { x: e.clientX, y: e.clientY };
+        targetSpherical.theta -= dx * 0.0085;
+        targetSpherical.phi = Math.max(0.28, Math.min(Math.PI * 0.48, targetSpherical.phi - dy * 0.007));
+      });
+
+      const endDrag = () => { isDragging = false; };
+      container.addEventListener('pointerup', endDrag);
+      container.addEventListener('pointercancel', endDrag);
+
+      container.addEventListener('wheel', e => {
+        e.preventDefault();
+        targetSpherical.radius = Math.max(7.2, Math.min(20.5, targetSpherical.radius + e.deltaY * 0.009));
+      }, { passive: false });
+
+      // Buttons
+      autoRotateBtn.addEventListener('click', () => {
+        autoRotate = !autoRotate;
+        autoRotateBtn.classList.toggle('active', autoRotate);
+      });
+
+      lampBtn.addEventListener('click', () => {
+        lightsOn = !lightsOn;
+        lampBtn.classList.toggle('active', lightsOn);
+        lampBtn.textContent = lightsOn ? '조명 ON' : '조명 OFF';
+        lampLight.intensity = lightsOn ? 2.4 : 0;
+        lanternLight.intensity = lightsOn ? 1.85 : 0.15;
+        shadeMat.emissiveIntensity = lightsOn ? 0.95 : 0.05;
+        lanternGlassMat.emissiveIntensity = lightsOn ? 1.5 : 0.15;
+      });
+
+      resetBtn.addEventListener('click', () => {
+        targetSpherical = { radius: 13.8, theta: Math.PI * 0.25, phi: Math.PI * 0.34 };
+        target.copy(DEFAULT_TARGET);
+      });
+
+      window.addEventListener('resize', () => {
+        const w = Math.max(1, container.clientWidth || window.innerWidth || 800);
+        const h = Math.max(1, container.clientHeight || window.innerHeight || 600);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      // Animation Loop
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if (autoRotate && !isDragging) {
+          targetSpherical.theta += 0.0032;
+        }
+
+        // Smooth damping
+        spherical.theta += (targetSpherical.theta - spherical.theta) * 0.08;
+        spherical.phi += (targetSpherical.phi - spherical.phi) * 0.08;
+        spherical.radius += (targetSpherical.radius - spherical.radius) * 0.08;
+        updateCameraFromSpherical();
+
+        // Blinking server LEDs
+        serverLeds.forEach((led, idx) => {
+          const blink = Math.sin(t * (2.5 + idx * 0.7) + led.phase) > 0.15 ? 1.6 : 0.18;
+          led.mat.emissiveIntensity = blink;
+        });
+
+        // Cozy lantern flicker
+        if (lightsOn) {
+          lanternLight.intensity = 1.75 + Math.sin(t * 7.2) * 0.12 + Math.cos(t * 11.5) * 0.06;
+        }
+
+        // Gentle falling snowflakes inside the snow globe
+        snowFlakes.forEach((f, idx) => {
+          f.position.y -= 0.0012;
+          if (f.position.y < 1.98) f.position.y = 2.20;
+          f.position.x = -2.44 + Math.sin(t * 1.4 + idx) * 0.08;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      updateCameraFromSpherical();
+      animate();
+    }
+
+    if (document.readyState === 'complete') {
+      initRoom();
+    } else {
+      window.addEventListener('load', initRoom);
+    }
+  </script>
+</body>
+</html>
