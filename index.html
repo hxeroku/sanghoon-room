@@ -119,6 +119,315 @@
       color: #ffffff;
     }
 
+    /* Investigation Popup Modal */
+    .inspect-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .inspect-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .inspect-modal {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(0, 0, 0, 0.94);
+      border: 3px solid var(--red);
+      padding: 24px 22px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+      transform: translateY(8px) scale(0.97);
+      transition: transform 0.18s ease;
+    }
+
+    .inspect-backdrop.open .inspect-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .inspect-modal::before,
+    .inspect-modal::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      pointer-events: none;
+    }
+    .inspect-modal::before { top: 4px; left: 4px; }
+    .inspect-modal::after { bottom: 4px; right: 4px; }
+
+    .inspect-badge {
+      font-size: 10px;
+      color: #ff6b6b;
+      letter-spacing: 0.12em;
+      border-bottom: 1px dashed var(--red);
+      padding-bottom: 4px;
+      width: 100%;
+    }
+
+    .inspect-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .inspect-desc {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #e8e8e8;
+      word-break: keep-all;
+      white-space: pre-wrap;
+    }
+
+    .inspect-close-btn {
+      margin-top: 4px;
+      background: #000000;
+      border: 1.5px solid var(--red);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      padding: 6px 20px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .inspect-close-btn:hover {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    /* Seo Sang-hoon Profile Card Modal (Swivel Chair Special Point) */
+    .profile-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .profile-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .seo-card {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      background: #000000;
+      border: 4px solid var(--red);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.8), inset 0 0 0 2px #000000;
+      transform: translateY(10px) scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .profile-backdrop.open .seo-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .seo-card::before,
+    .seo-card::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      pointer-events: none;
+    }
+    .seo-card::before { top: 4px; left: 4px; }
+    .seo-card::after { bottom: 4px; right: 4px; }
+
+    .seo-card-badge {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #ff6b6b;
+      letter-spacing: 0.1em;
+      border-bottom: 1.5px dashed var(--red);
+      padding-bottom: 6px;
+    }
+
+    .seo-photo-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .seo-flip-scene {
+      width: 150px;
+      height: 200px;
+      perspective: 900px;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .seo-flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .seo-flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .seo-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 3px solid var(--red);
+      background: #0d0d0d;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seo-flip-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .seo-flip-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .seo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px;
+      text-align: center;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 6px), #151515;
+    }
+
+    .seo-ph-tag {
+      font-size: 10.5px;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+    }
+
+    .seo-ph-sub {
+      font-size: 9px;
+      color: #a6a6a6;
+    }
+
+    .seo-flip-hint {
+      font-size: 9.5px;
+      color: #a6a6a6;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seo-ver-pill {
+      color: #ffffff;
+      border: 1px solid var(--red);
+      padding: 1px 5px;
+      font-size: 9px;
+    }
+
+    .seo-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .seo-name-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .seo-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .seo-era {
+      font-size: 12px;
+      font-weight: 400;
+      color: #e0e0e0;
+    }
+
+    .seo-bio {
+      font-size: 11px;
+      line-height: 1.66;
+      color: #ffffff;
+      word-break: keep-all;
+      white-space: pre-wrap;
+    }
+
+    .seo-close-btn {
+      margin-top: 2px;
+      background: #000000;
+      border: 1.5px solid var(--red);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      padding: 6px 22px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .seo-close-btn:hover {
+      background: var(--red);
+    }
+
     @media (max-width: 480px) {
       .hud-title {
         top: 8px;
@@ -129,6 +438,9 @@
       .hud-title p { font-size: 9px; }
       .hud-controls { bottom: 8px; gap: 5px; padding: 5px; }
       .hud-btn { font-size: 10px; padding: 5px 9px; }
+      .inspect-modal { padding: 20px 16px 16px; }
+      .inspect-title { font-size: 17px; }
+      .inspect-desc { font-size: 11px; }
     }
   </style>
 </head>
@@ -137,7 +449,7 @@
 
   <header class="hud-title">
     <h1>ROOM 631 · SEO</h1>
-    <p>드래그: 360° 회전 · 휠: 확대/축소</p>
+    <p>드래그: 회전 · 휠: 확대 · 반짝이 / 빨간 ▲ 클릭: 조사</p>
   </header>
 
   <nav class="hud-controls" aria-label="조작 버튼">
@@ -145,6 +457,49 @@
     <button type="button" class="hud-btn active" id="lightBtn">조명 ON</button>
     <button type="button" class="hud-btn" id="resetBtn">시점 초기화</button>
   </nav>
+
+  <!-- Centered Investigation Popup Modal -->
+  <div class="inspect-backdrop" id="inspectBackdrop" role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
+    <div class="inspect-modal">
+      <div class="inspect-badge">✦ 조사 완료</div>
+      <h2 class="inspect-title" id="inspectTitle">제목</h2>
+      <p class="inspect-desc" id="inspectDesc">설명</p>
+      <button type="button" class="inspect-close-btn" id="inspectCloseBtn">닫기</button>
+    </div>
+  </div>
+
+  <!-- Seo Sang-hoon Standalone Profile Card Modal (opened via black swivel chair) -->
+  <div class="profile-backdrop" id="seoProfileBackdrop" role="dialog" aria-modal="true" aria-labelledby="seoName">
+    <div class="seo-card">
+      <div class="seo-card-badge">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:14px;background:#ff0000;color:#ffffff;font-weight:700;font-size:10px;clip-path:polygon(50% 0%,100% 100%,0% 100%);line-height:1;">!</span>
+        <span>PROFILE · SEO</span>
+      </div>
+
+      <div class="seo-photo-stage">
+        <button type="button" class="seo-flip-scene" id="seoFlipBtn" aria-label="서상훈 증명사진 뒤집기">
+          <div class="seo-flip-card" id="seoFlipCard">
+            <div class="seo-flip-face front" id="seoFrontFace"></div>
+            <div class="seo-flip-face back" id="seoBackFace"></div>
+          </div>
+        </button>
+        <div class="seo-flip-hint">
+          <span class="seo-ver-pill" id="seoVerBadge">VER.1</span>
+          <span>CLICK PHOTO TO FLIP</span>
+        </div>
+      </div>
+
+      <div class="seo-info" id="seoInfoSection">
+        <h2 class="seo-name-row">
+          <span class="seo-name" id="seoName">서상훈</span>
+          <span class="seo-era" id="seoEra">(현재)</span>
+        </h2>
+        <p class="seo-bio" id="seoBio"></p>
+      </div>
+
+      <button type="button" class="seo-close-btn" id="seoCloseBtn">닫기</button>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -171,7 +526,7 @@
       const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
 
       // Orbit state (manual smooth controller — zero external OrbitControls dependency)
-      const DEFAULT_VIEW = { theta: 0.78, phi: 0.96, radius: 13.8, target: new THREE.Vector3(0, 1.55, 0) };
+      const DEFAULT_VIEW = { theta: 0.72, phi: 0.94, radius: 14.2, target: new THREE.Vector3(0.05, 1.5, -0.25) };
       const view = {
         theta: DEFAULT_VIEW.theta,
         phi: DEFAULT_VIEW.phi,
@@ -219,25 +574,21 @@
       }
 
       const floorTex = makeTexture(256, (g, s) => {
-        g.fillStyle = '#5c5b52';
+        g.fillStyle = '#5c5a4f';
         g.fillRect(0, 0, s, s);
         const tile = s / 4;
         for (let y = 0; y < 4; y++) {
           for (let x = 0; x < 4; x++) {
-            const v = 78 + Math.floor(rand() * 24);
-            const green = v + Math.floor(rand() * 6) - 2;
-            const blue = v - 6 - Math.floor(rand() * 8);
+            const v = 82 + Math.floor(rand() * 24);
+            const green = v + Math.floor(rand() * 6) - 3;
+            const blue = v - 8 - Math.floor(rand() * 10);
             g.fillStyle = `rgb(${v},${green},${blue})`;
             g.fillRect(x * tile + 2, y * tile + 2, tile - 4, tile - 4);
-            // grime blotches
-            for (let i = 0; i < 6; i++) {
-              g.fillStyle = `rgba(38,34,26,${0.12 + rand() * 0.22})`;
-              const bx = x * tile + rand() * tile;
-              const by = y * tile + rand() * tile;
-              g.fillRect(bx, by, 6 + rand() * 16, 4 + rand() * 12);
+            for (let i = 0; i < 7; i++) {
+              g.fillStyle = `rgba(36,32,24,${0.12 + rand() * 0.24})`;
+              g.fillRect(x * tile + rand() * tile, y * tile + rand() * tile, 6 + rand() * 16, 4 + rand() * 12);
             }
-            // cracks on some tiles
-            if (rand() > 0.55) {
+            if (rand() > 0.5) {
               g.strokeStyle = 'rgba(26,24,20,0.65)';
               g.lineWidth = 2;
               g.beginPath();
@@ -248,15 +599,13 @@
             }
           }
         }
-        // Dark grout lines
         g.strokeStyle = '#25231e';
         g.lineWidth = 3;
         for (let i = 0; i <= 4; i++) {
           g.beginPath(); g.moveTo(i * tile, 0); g.lineTo(i * tile, s); g.stroke();
           g.beginPath(); g.moveTo(0, i * tile); g.lineTo(s, i * tile); g.stroke();
         }
-        // Noise dust specks
-        for (let i = 0; i < 700; i++) {
+        for (let i = 0; i < 800; i++) {
           g.fillStyle = rand() > 0.5 ? 'rgba(22,20,16,0.28)' : 'rgba(130,124,104,0.16)';
           g.fillRect(rand() * s, rand() * s, 2, 2);
         }
@@ -269,35 +618,32 @@
         const tileH = s / 4;
         for (let y = 0; y < 4; y++) {
           for (let x = 0; x < 4; x++) {
-            const v = 95 + Math.floor(rand() * 20);
+            const v = 96 + Math.floor(rand() * 20);
             const green = v - 2 + Math.floor(rand() * 5);
-            const blue = v - 16 - Math.floor(rand() * 8);
+            const blue = v - 18 - Math.floor(rand() * 8);
             g.fillStyle = `rgb(${v},${green},${blue})`;
             g.fillRect(x * tileW + 2, y * tileH + 2, tileW - 4, tileH - 4);
           }
         }
-        // Water & mold vertical streaks
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 46; i++) {
           const sx = rand() * s;
           const sw = 4 + rand() * 14;
           const sh = 40 + rand() * 190;
-          g.fillStyle = rand() > 0.45 ? 'rgba(42,46,32,0.24)' : 'rgba(48,36,24,0.20)';
+          g.fillStyle = rand() > 0.45 ? 'rgba(42,46,32,0.24)' : 'rgba(48,36,24,0.22)';
           g.fillRect(sx, rand() * (s - sh), sw, sh);
         }
-        // Heavy bottom grime gradient
         const grad = g.createLinearGradient(0, s * 0.55, 0, s);
         grad.addColorStop(0, 'rgba(30,28,20,0)');
-        grad.addColorStop(1, 'rgba(28,26,18,0.58)');
+        grad.addColorStop(1, 'rgba(28,26,18,0.62)');
         g.fillStyle = grad;
         g.fillRect(0, 0, s, s);
-        // Tile lines
         g.strokeStyle = 'rgba(30,28,22,0.65)';
         g.lineWidth = 2;
         for (let i = 0; i <= 4; i++) {
           g.beginPath(); g.moveTo(i * tileW, 0); g.lineTo(i * tileW, s); g.stroke();
           g.beginPath(); g.moveTo(0, i * tileH); g.lineTo(s, i * tileH); g.stroke();
         }
-        for (let i = 0; i < 500; i++) {
+        for (let i = 0; i < 550; i++) {
           g.fillStyle = 'rgba(24,22,18,0.24)';
           g.fillRect(rand() * s, rand() * s, 2, 2);
         }
@@ -306,29 +652,46 @@
       const deskWoodTex = makeTexture(128, (g, s) => {
         g.fillStyle = '#5a4d3f';
         g.fillRect(0, 0, s, s);
-        for (let i = 0; i < 60; i++) {
-          g.fillStyle = rand() > 0.5 ? 'rgba(36,28,22,0.28)' : 'rgba(115,96,74,0.18)';
+        for (let i = 0; i < 70; i++) {
+          g.fillStyle = rand() > 0.5 ? 'rgba(36,28,22,0.3)' : 'rgba(118,98,76,0.18)';
           g.fillRect(0, rand() * s, s, 1 + rand() * 3);
         }
-        // Scratches & coffee ring stains
         g.strokeStyle = 'rgba(42,26,16,0.45)';
         g.lineWidth = 2;
         g.beginPath(); g.arc(38, 44, 14, 0, Math.PI * 2); g.stroke();
         g.beginPath(); g.arc(92, 84, 11, 0, Math.PI * 2); g.stroke();
       });
 
-      const camoTex = makeTexture(64, (g, s) => {
-        g.fillStyle = '#475038';
+      const deskMetalTex = makeTexture(128, (g, s) => {
+        g.fillStyle = '#404a46';
         g.fillRect(0, 0, s, s);
-        const cols = ['#2f3624', '#5c4b36', '#697252', '#26241d'];
-        for (let i = 0; i < 48; i++) {
+        // subtle wear streaks & grime near bottom
+        for (let i = 0; i < 40; i++) {
+          g.fillStyle = rand() > 0.5 ? 'rgba(28,32,28,0.28)' : 'rgba(92,98,90,0.18)';
+          g.fillRect(rand() * s, rand() * s, 4 + rand() * 14, 6 + rand() * 28);
+        }
+        const grad = g.createLinearGradient(0, s * 0.65, 0, s);
+        grad.addColorStop(0, 'rgba(20,18,14,0)');
+        grad.addColorStop(1, 'rgba(18,16,12,0.58)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, s, s);
+        g.strokeStyle = 'rgba(22,26,24,0.65)';
+        g.lineWidth = 2;
+        g.strokeRect(2, 2, s - 4, s - 4);
+      });
+
+      const camoTex = makeTexture(64, (g, s) => {
+        g.fillStyle = '#3f5634';
+        g.fillRect(0, 0, s, s);
+        const cols = ['#2f4226', '#4d663f', '#364a2c', '#26341f'];
+        for (let i = 0; i < 40; i++) {
           g.fillStyle = cols[i % cols.length];
           g.fillRect(Math.floor(rand() * s / 4) * 4, Math.floor(rand() * s / 4) * 4, 8, 8);
         }
       });
 
       const biblePageTex = makeTexture(64, (g, s) => {
-        g.fillStyle = '#e9e1cc';
+        g.fillStyle = '#ebe3ce';
         g.fillRect(0, 0, s, s);
         g.fillStyle = '#b9ae95';
         g.fillRect(s / 2 - 2, 0, 4, s);
@@ -339,30 +702,189 @@
         }
       });
 
-      const posterTex = (bg, accent, dark) => makeTexture(64, (g, s) => {
+      // Box "500" texture on top of server rack
+      const box500Tex = makeTexture(128, (g, s) => {
+        g.fillStyle = '#8b6a44';
+        g.fillRect(0, 0, s, s);
+        for (let i = 0; i < 80; i++) {
+          g.fillStyle = rand() > 0.5 ? 'rgba(60,40,22,0.2)' : 'rgba(165,130,88,0.16)';
+          g.fillRect(rand() * s, rand() * s, 8 + rand() * 14, 2 + rand() * 4);
+        }
+        g.fillStyle = '#1b3d6b';
+        g.font = 'bold 28px monospace';
+        g.fillText('500', 62, 42);
+        g.strokeStyle = 'rgba(42,28,16,0.45)';
+        g.lineWidth = 4;
+        g.strokeRect(2, 2, s - 4, s - 4);
+      });
+
+      // Johnnie Walker Black Label slanted procedural texture
+      const jwLabelTex = makeTexture(128, (g, s) => {
+        g.fillStyle = '#3d1c07';
+        g.fillRect(0, 0, s, s);
+        g.save();
+        g.translate(s / 2, s / 2);
+        g.rotate(-0.38);
+        g.fillStyle = '#0e0e10';
+        g.fillRect(-74, -22, 148, 44);
+        g.strokeStyle = '#d4af37';
+        g.lineWidth = 3;
+        g.strokeRect(-72, -20, 144, 40);
+        g.fillStyle = '#f0d27a';
+        g.font = 'bold 11px monospace';
+        g.textAlign = 'center';
+        g.fillText('BLACK', 0, -2);
+        g.fillStyle = '#d4af37';
+        g.font = 'bold 9px monospace';
+        g.fillText('LABEL', 0, 11);
+        g.restore();
+      });
+
+      // Hawaii travel magazine textures (opened spreads & glossy cover)
+      const hawaiiOpenTex = makeTexture(128, (g, s) => {
+        // Left page: turquoise ocean & golden sand
+        g.fillStyle = '#f6f2e8';
+        g.fillRect(0, 0, s, s);
+        g.fillStyle = '#6ec6e8';
+        g.fillRect(4, 8, s / 2 - 7, 56);
+        g.fillStyle = '#1f98c4';
+        g.fillRect(4, 44, s / 2 - 7, 22);
+        g.fillStyle = '#ebd299';
+        g.fillRect(4, 62, s / 2 - 7, 22);
+        // tiny palm silhouette on left page
+        g.fillStyle = '#3d2817';
+        g.fillRect(14, 34, 4, 32);
+        g.fillStyle = '#2d7a3e';
+        g.fillRect(6, 26, 20, 6);
+        g.fillRect(10, 20, 16, 6);
+        // title & text lines left
+        g.fillStyle = '#e05b2b';
+        g.font = 'bold 10px monospace';
+        g.fillText('HAWAII', 8, 96);
+        g.fillStyle = '#504a42';
+        for (let y = 104; y < 122; y += 5) {
+          g.fillRect(8, y, s / 2 - 16, 2);
+        }
+        // Center crease
+        g.fillStyle = '#b4ab98';
+        g.fillRect(s / 2 - 2, 0, 4, s);
+        // Right page: beach sunset & white resort strip
+        g.fillStyle = '#f28b50';
+        g.fillRect(s / 2 + 4, 8, s / 2 - 8, 38);
+        g.fillStyle = '#ffd166';
+        g.beginPath(); g.arc(s * 0.76, 36, 10, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#266d99';
+        g.fillRect(s / 2 + 4, 46, s / 2 - 8, 26);
+        g.fillStyle = '#60564a';
+        for (let y = 80; y < 120; y += 5) {
+          g.fillRect(s / 2 + 8, y, s / 2 - 16, 2);
+        }
+      });
+
+      const hawaiiSunsetTex = makeTexture(128, (g, s) => {
+        g.fillStyle = '#f5f0e6';
+        g.fillRect(0, 0, s, s);
+        g.fillStyle = '#ff9966';
+        g.fillRect(4, 6, s / 2 - 6, 48);
+        g.fillStyle = '#e05270';
+        g.fillRect(4, 24, s / 2 - 6, 20);
+        g.fillStyle = '#1e5f80';
+        g.fillRect(4, 44, s / 2 - 6, 30);
+        g.fillStyle = '#b0a692';
+        g.fillRect(s / 2 - 2, 0, 4, s);
+        g.fillStyle = '#3bb2c9';
+        g.fillRect(s / 2 + 4, 8, s / 2 - 8, 60);
+        g.fillStyle = '#f2d9a0';
+        g.fillRect(s / 2 + 4, 68, s / 2 - 8, 20);
+        g.fillStyle = '#d9483b';
+        g.font = 'bold 9px monospace';
+        g.fillText('WAIKIKI', s / 2 + 9, 104);
+        g.fillStyle = '#554d44';
+        for (let y = 110; y < 124; y += 4) {
+          g.fillRect(s / 2 + 8, y, s / 2 - 16, 2);
+        }
+      });
+
+      const hawaiiCoverTex = makeTexture(128, (g, s) => {
+        g.fillStyle = '#38a9d6';
+        g.fillRect(0, 0, s, s);
+        g.fillStyle = '#ffe599';
+        g.fillRect(0, 82, s, 46);
+        g.fillStyle = '#1a759f';
+        g.fillRect(0, 56, s, 28);
+        g.fillStyle = '#ffffff';
+        g.font = 'bold 20px monospace';
+        g.fillText('HAWAII', 24, 28);
+        g.fillStyle = '#e63946';
+        g.font = 'bold 10px monospace';
+        g.fillText('TRAVEL GUIDE', 22, 42);
+        // palm tree
+        g.fillStyle = '#4a311e';
+        g.fillRect(92, 46, 8, 56);
+        g.fillStyle = '#2d8042';
+        g.fillRect(72, 40, 38, 10);
+        g.fillRect(78, 30, 30, 10);
+      });
+
+      // Colorful beach/travel poster textures for the back wall (matching reference photo!)
+      const posterBeachTex = (skyTop, skyBot, seaCol, accentCol) => makeTexture(96, (g, s) => {
+        g.fillStyle = '#ebe4d2';
+        g.fillRect(0, 0, s, s);
+        g.fillStyle = skyTop;
+        g.fillRect(5, 5, s - 10, 44);
+        g.fillStyle = skyBot;
+        g.fillRect(5, 32, s - 10, 20);
+        g.fillStyle = seaCol;
+        g.fillRect(5, 52, s - 10, 24);
+        g.fillStyle = '#e6cc91';
+        g.fillRect(5, 76, s - 10, 15);
+        g.fillStyle = accentCol;
+        g.beginPath(); g.arc(s * 0.65, 36, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#2e241b';
+        g.fillRect(18, 38, 5, 44);
+        g.fillStyle = '#2b6b3c';
+        g.fillRect(10, 32, 22, 7);
+        g.fillRect(14, 26, 16, 6);
+        g.strokeStyle = 'rgba(30,26,20,0.45)';
+        g.lineWidth = 2;
+        g.strokeRect(2, 2, s - 4, s - 4);
+      });
+
+      const posterRetroTex = (bg, panel, strip) => makeTexture(96, (g, s) => {
         g.fillStyle = bg;
         g.fillRect(0, 0, s, s);
-        g.fillStyle = accent;
-        g.fillRect(8, 12, s - 16, 26);
-        g.fillStyle = dark;
-        g.fillRect(8, 42, s - 16, 10);
-        g.fillRect(14, 18, 16, 18);
+        g.fillStyle = panel;
+        g.fillRect(8, 10, s - 16, s - 34);
+        g.fillStyle = '#f2e8cf';
+        g.fillRect(14, 16, s - 28, 30);
+        g.fillStyle = '#2a9d8f';
+        g.fillRect(14, 34, s - 28, 16);
+        g.fillStyle = strip;
+        g.fillRect(8, s - 20, s - 16, 10);
         g.strokeStyle = 'rgba(30,26,20,0.5)';
-        g.lineWidth = 3;
+        g.lineWidth = 2;
         g.strokeRect(2, 2, s - 4, s - 4);
       });
 
       const tarpTex = makeTexture(128, (g, s) => {
-        g.fillStyle = '#d4d6cc';
+        g.fillStyle = '#d8dbd2';
         g.fillRect(0, 0, s, s);
-        for (let i = 0; i < 18; i++) {
-          g.fillStyle = i % 2 === 0 ? 'rgba(90,94,86,0.22)' : 'rgba(255,255,255,0.28)';
-          g.fillRect(i * 8, 0, 4, s);
+        for (let i = 0; i < 20; i++) {
+          g.fillStyle = i % 2 === 0 ? 'rgba(92,96,88,0.28)' : 'rgba(255,255,255,0.34)';
+          g.fillRect(i * 6.4, 0, 3.2, s);
         }
-        // dirty bottom edges
-        const grad = g.createLinearGradient(0, s * 0.6, 0, s);
+        // subtle folded diagonal creases
+        g.strokeStyle = 'rgba(255,255,255,0.45)';
+        g.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          g.beginPath();
+          g.moveTo(i * 22, 0);
+          g.lineTo(i * 18 + 14, s);
+          g.stroke();
+        }
+        const grad = g.createLinearGradient(0, s * 0.55, 0, s);
         grad.addColorStop(0, 'rgba(60,55,45,0)');
-        grad.addColorStop(1, 'rgba(60,55,45,0.45)');
+        grad.addColorStop(1, 'rgba(54,50,40,0.48)');
         g.fillStyle = grad;
         g.fillRect(0, 0, s, s);
       });
@@ -399,14 +921,14 @@
         return mesh;
       }
 
-      // Base Diorama Platform & Walls (gritty concrete 631 bunker room)
-      const W = 8.4;
-      const D = 7.6;
-      const H = 4.3;
+      // -------------------------------------------------------------
+      // BASE DIORAMA PLATFORM, WALLS & CEILING FIXTURES
+      // -------------------------------------------------------------
+      const W = 8.8;
+      const D = 7.8;
+      const H = 4.35;
 
-      // Outer slab base
       addBox(room, W + 0.55, 0.55, D + 0.55, 0, -0.28, 0, { color: 0x202329, roughness: 0.92 });
-      // Stained tiled floor
       const floor = new THREE.Mesh(
         new THREE.BoxGeometry(W, 0.14, D),
         new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92, metalness: 0.04 })
@@ -415,7 +937,6 @@
       floor.receiveShadow = true;
       room.add(floor);
 
-      // Left back wall (-X side)
       const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 });
       const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, D + 0.28), wallMat);
       leftWall.position.set(-W / 2 - 0.14, H / 2, -0.14);
@@ -423,7 +944,6 @@
       leftWall.castShadow = true;
       room.add(leftWall);
 
-      // Right back wall (-Z side)
       const backWall = new THREE.Mesh(new THREE.BoxGeometry(W + 0.28, H, 0.28), wallMat);
       backWall.position.set(0.14, H / 2, -D / 2 - 0.14);
       backWall.receiveShadow = true;
@@ -434,21 +954,39 @@
       addBox(room, 0.1, 0.24, D, -W / 2 + 0.04, 0.22, 0, { color: 0x2d2e29 });
       addBox(room, W, 0.24, 0.1, 0, 0.22, -D / 2 + 0.04, { color: 0x2d2e29 });
 
-      // Top concrete ceiling rim beams + broken dangling ducts/cables
+      // Open-top ceiling frame rafters (keeps view unobstructed while framing like the photo!)
       addBox(room, 0.36, 0.22, D + 0.34, -W / 2 - 0.1, H + 0.04, -0.1, { color: 0x282b31 });
       addBox(room, W + 0.34, 0.22, 0.36, -0.1, H + 0.04, -D / 2 - 0.1, { color: 0x282b31 });
-      addBox(room, 0.28, 0.14, 5.2, -W / 2 + 0.8, H - 0.06, -0.6, { color: 0x35383d });
-      addBox(room, 6.2, 0.14, 0.28, 0.2, H - 0.06, -D / 2 + 0.8, { color: 0x35383d });
+      addBox(room, 0.28, 0.14, 5.4, -W / 2 + 0.85, H - 0.05, -0.7, { color: 0x35383d });
+      addBox(room, 6.8, 0.14, 0.28, 0.1, H - 0.05, -D / 2 + 0.85, { color: 0x35383d });
+
+      // Angled square HVAC vent grille (top-left of reference image!)
+      const hvac = new THREE.Group();
+      hvac.position.set(-W / 2 + 1.05, H - 0.32, 0.35);
+      hvac.rotation.set(0.18, 0.05, -0.22);
+      addBox(hvac, 0.92, 0.1, 0.92, 0, 0, 0, { color: 0x8a8f92, metalness: 0.45, roughness: 0.65 });
+      addBox(hvac, 0.66, 0.12, 0.66, 0, -0.02, 0, { color: 0x2c3033 });
+      addBox(hvac, 0.46, 0.14, 0.46, 0, -0.03, 0, { color: 0x8a8f92, metalness: 0.45 });
+      addBox(hvac, 0.24, 0.16, 0.24, 0, -0.04, 0, { color: 0x1e2022 });
+      room.add(hvac);
+
+      // 2 ceiling smoke detectors near back-center
+      [-1.55, -0.98].forEach((sx) => {
+        addCyl(room, 0.12, 0.14, 0.09, 10, sx, H - 0.16, -2.55, { color: 0xd0cec6, roughness: 0.6 });
+        addCyl(room, 0.07, 0.08, 0.04, 8, sx, H - 0.22, -2.55, { color: 0x9e9c94 });
+      });
 
       // Hanging cables from ceiling rim
-      addCyl(room, 0.02, 0.02, 1.35, 6, -2.9, H - 0.72, -3.1, { color: 0x16171a }, 0.1, 0, 0.18);
-      addCyl(room, 0.022, 0.022, 0.9, 6, -1.7, H - 0.5, -3.45, { color: 0x16171a }, 0, 0, -0.12);
-      addCyl(room, 0.018, 0.018, 1.1, 6, 3.1, H - 0.58, -3.0, { color: 0x16171a }, 0.08, 0, -0.1);
+      addCyl(room, 0.02, 0.02, 1.45, 6, -3.05, H - 0.72, -3.2, { color: 0x141518 }, 0.1, 0, 0.18);
+      addCyl(room, 0.022, 0.022, 1.0, 6, -1.75, H - 0.52, -3.52, { color: 0x141518 }, 0, 0, -0.14);
+      addCyl(room, 0.018, 0.018, 1.25, 6, 2.95, H - 0.64, -3.0, { color: 0x141518 }, 0.08, 0, -0.1);
+      addCyl(room, 0.016, 0.016, 0.85, 6, -2.4, H - 0.42, -0.8, { color: 0x141518 }, -0.06, 0, 0.15);
 
-      // Wall column + fire alarm box (matches screenshot 2!)
-      addBox(room, 0.55, H, 0.55, -2.6, H / 2, -D / 2 + 0.28, { color: 0x565448, roughness: 0.94 });
-      addBox(room, 0.12, 0.22, 0.14, -2.31, 2.75, -D / 2 + 0.42, { color: 0xb82222, roughness: 0.5 });
-      addBox(room, 0.08, 0.12, 0.08, -2.31, 2.45, -D / 2 + 0.42, { color: 0xd02e2e });
+      // Wall column + conduit pipe + red fire alarm bell & switch (exact match to photo!)
+      addBox(room, 0.54, H, 0.54, -2.72, H / 2, -D / 2 + 0.28, { color: 0x565448, roughness: 0.94 });
+      addCyl(room, 0.032, 0.032, H, 8, -3.04, H / 2, -D / 2 + 0.34, { color: 0x45484a, metalness: 0.6 });
+      addCyl(room, 0.095, 0.095, 0.06, 12, -2.44, 2.86, -D / 2 + 0.4, { color: 0xc22020, roughness: 0.4 }, 0, 0, Math.PI / 2);
+      addBox(room, 0.07, 0.12, 0.08, -2.44, 2.52, -D / 2 + 0.4, { color: 0xd02e2e });
 
       // Fluorescent Ceiling Bars (emissive toggles with 조명 ON/OFF)
       const tubeMat = new THREE.MeshStandardMaterial({
@@ -457,180 +995,400 @@
         emissiveIntensity: 1.5,
         roughness: 0.2
       });
-      addBox(room, 0.14, 0.08, 3.2, -W / 2 + 0.45, H - 0.22, -0.6, { color: 0x3b3f45 });
-      const tube1 = addBox(room, 0.08, 0.06, 2.95, -W / 2 + 0.45, H - 0.28, -0.6, tubeMat);
-      addBox(room, 2.6, 0.08, 0.14, 1.4, H - 0.22, -D / 2 + 0.45, { color: 0x3b3f45 });
-      const tube2 = addBox(room, 2.35, 0.06, 0.08, 1.4, H - 0.28, -D / 2 + 0.45, tubeMat);
+      addBox(room, 0.14, 0.08, 3.0, -W / 2 + 0.48, H - 0.22, -0.45, { color: 0x3b3f45 });
+      addBox(room, 0.08, 0.06, 2.8, -W / 2 + 0.48, H - 0.28, -0.45, tubeMat);
+      addBox(room, 2.4, 0.08, 0.14, -0.35, H - 0.22, -D / 2 + 1.45, { color: 0x3b3f45 });
+      addBox(room, 2.15, 0.06, 0.08, -0.35, H - 0.28, -D / 2 + 1.45, tubeMat);
+      addBox(room, 2.5, 0.08, 0.14, 1.95, H - 0.22, -D / 2 + 0.65, { color: 0x3b3f45 });
+      addBox(room, 2.25, 0.06, 0.08, 1.95, H - 0.28, -D / 2 + 0.65, tubeMat);
 
       // -------------------------------------------------------------
-      // LEFT WALL: Server Rack + Box "500" + Left Safe + Blue-Tarp Bed/Crate
+      // LEFT WALL: Server Rack + "500" Box -> Mini Safe + Intercom -> White Connecting Table -> Compact CRT Desk -> Shortened Blue-Tarp Cot
       // -------------------------------------------------------------
-      // Tall Server Rack
+      // 1) Tall Server Rack (back-left corner, flush against walls)
       const srv = new THREE.Group();
-      srv.position.set(-3.55, 0, -2.75);
-      addBox(srv, 0.92, 2.95, 1.15, 0, 1.56, 0, { color: 0x202328, roughness: 0.6, metalness: 0.5 });
-      addBox(srv, 0.08, 2.68, 0.96, 0.46, 1.56, 0, { color: 0x80878f, roughness: 0.45, metalness: 0.65 });
-      addBox(srv, 0.05, 2.48, 0.82, 0.49, 1.56, 0, { color: 0x16181c, roughness: 0.5 });
+      srv.position.set(-3.84, 0, -2.72);
+      addBox(srv, 0.92, 2.85, 1.12, 0, 1.52, 0, { color: 0x202328, roughness: 0.6, metalness: 0.5 });
+      addBox(srv, 0.08, 2.62, 0.96, 0.46, 1.52, 0, { color: 0x80878f, roughness: 0.45, metalness: 0.65 });
+      addBox(srv, 0.05, 2.42, 0.82, 0.49, 1.52, 0, { color: 0x16181c, roughness: 0.5 });
       for (let i = 0; i < 9; i++) {
-        addBox(srv, 0.03, 0.14, 0.72, 0.51, 0.52 + i * 0.26, 0, { color: 0x2a2f36, metalness: 0.6 });
+        addBox(srv, 0.03, 0.14, 0.72, 0.51, 0.5 + i * 0.25, 0, { color: 0x2a2f36, metalness: 0.6 });
         const ledColor = i % 3 === 0 ? 0x56ff6a : (i % 2 === 0 ? 0xff4040 : 0xffaa33);
-        addBox(srv, 0.03, 0.04, 0.05, 0.525, 0.52 + i * 0.26, -0.25, {
+        addBox(srv, 0.03, 0.04, 0.05, 0.525, 0.5 + i * 0.25, -0.24, {
           color: ledColor, emissive: ledColor, emissiveIntensity: 1.4
         });
       }
-      // Cardboard box on top of server rack
-      addBox(srv, 0.78, 0.62, 0.88, 0.02, 3.35, 0.05, { color: 0x8c6d48, roughness: 0.95 });
+      // Cardboard box labeled "500" on top of server rack
+      addBox(srv, 0.78, 0.62, 0.88, 0.02, 3.26, 0.04, { map: box500Tex, roughness: 0.94 });
       room.add(srv);
 
-      // Left heavy steel safe next to server rack
-      addBox(room, 0.78, 1.28, 0.76, -3.55, 0.75, -1.62, { color: 0x5a5f66, roughness: 0.6, metalness: 0.45 });
-      addBox(room, 0.06, 0.3, 0.22, -3.14, 1.05, -1.62, { color: 0x2b2e33 });
-      addBox(room, 0.12, 0.12, 0.12, -3.14, 0.78, -1.62, { color: 0x8a929b, metalness: 0.7 });
+      // 2) Grey Mini-Safe + Intercom Keypad Box beside Server Rack
+      const leftSafe = new THREE.Group();
+      leftSafe.position.set(-3.92, 0, -1.52);
+      addBox(leftSafe, 0.72, 1.42, 0.72, 0, 0.8, 0, { color: 0x62676b, roughness: 0.62, metalness: 0.42 });
+      addBox(leftSafe, 0.05, 0.92, 0.52, 0.37, 0.86, 0, { color: 0x4b4f54, metalness: 0.48 });
+      addBox(leftSafe, 0.04, 0.18, 0.08, 0.4, 0.88, 0.14, { color: 0x9aa2a8, metalness: 0.8 });
+      // Flat binders + beige intercom box above it
+      addBox(leftSafe, 0.48, 0.16, 0.54, -0.05, 1.59, 0.02, { color: 0x5c6469, roughness: 0.7 });
+      addBox(leftSafe, 0.24, 0.34, 0.44, -0.2, 1.88, 0, { color: 0xc9c2b2, roughness: 0.6 });
+      for (let i = 0; i < 4; i++) {
+        addBox(leftSafe, 0.02, 0.06, 0.05, -0.07, 1.86, -0.12 + i * 0.08, { color: 0x26292e });
+      }
+      room.add(leftSafe);
 
-      // Front-left supply cabinet / cot covered with draped blue tarp
-      addBox(room, 1.38, 1.05, 1.75, -3.18, 0.62, 1.55, { color: 0x4b4238, roughness: 0.9 });
-      addBox(room, 0.05, 0.72, 0.62, -2.48, 0.6, 1.15, { color: 0x3b342b });
-      addBox(room, 0.05, 0.72, 0.62, -2.48, 0.6, 1.95, { color: 0x3b342b });
-      // Draped messy blue tarp over it
-      addBox(room, 1.46, 0.46, 1.65, -3.15, 1.22, 1.42, { color: 0x2d5378, roughness: 0.86 }, 0.06, 0, -0.05);
-      addBox(room, 1.32, 0.48, 0.62, -3.1, 1.04, 0.62, { color: 0x234263, roughness: 0.88 }, 0.24, 0, 0);
-      addBox(room, 0.36, 0.68, 1.42, -2.45, 0.95, 1.48, { color: 0x254769, roughness: 0.88 }, 0, 0, -0.22);
-      // Metal bedrail frame
-      addBox(room, 0.06, 0.42, 0.06, -2.52, 1.32, 2.38, { color: 0x858b91, metalness: 0.7 });
-      addBox(room, 1.1, 0.06, 0.06, -3.05, 1.5, 2.38, { color: 0x858b91, metalness: 0.7 });
-      addBox(room, 0.06, 0.42, 0.06, -3.58, 1.32, 2.38, { color: 0x858b91, metalness: 0.7 });
+      // 2b) EXTENDED white/light-grey connecting table with open front + PC towers underneath
+      const whiteSideTbl = new THREE.Group();
+      whiteSideTbl.position.set(-3.72, 0, -0.06);
+      // Extended tabletop (spans from mini-safe to wooden desk)
+      addBox(whiteSideTbl, 1.12, 0.09, 2.12, 0, 1.02, 0, { color: 0xd8d4cb, roughness: 0.72 });
+      // White/light-grey corner legs & slim rear panel so underside stays clearly visible
+      [[-0.50, -0.98], [0.50, -0.98], [-0.50, 0.98], [0.50, 0.98]].forEach(([lx, lz]) => {
+        addBox(whiteSideTbl, 0.08, 0.97, 0.08, lx, 0.49, lz, { color: 0xc8c4ba, roughness: 0.75 });
+      });
+      addBox(whiteSideTbl, 0.06, 0.86, 1.92, -0.51, 0.54, 0, { color: 0xb8b4aa, roughness: 0.8 });
+      // PC towers tucked neatly UNDERNEATH the extended white table
+      addBox(whiteSideTbl, 0.58, 0.74, 0.34, -0.06, 0.42, -0.44, { color: 0x262a30, metalness: 0.38 });
+      addBox(whiteSideTbl, 0.03, 0.05, 0.22, 0.24, 0.66, -0.44, { color: 0x16191d }); // optical drive slot
+      addBox(whiteSideTbl, 0.03, 0.03, 0.04, 0.24, 0.56, -0.52, { color: 0x56ff6a, emissive: 0x229944, emissiveIntensity: 1.3 });
+      addBox(whiteSideTbl, 0.56, 0.62, 0.34, -0.04, 0.36, 0.04, { color: 0x353a42, metalness: 0.35 });
+      addBox(whiteSideTbl, 0.48, 0.16, 0.30, -0.04, 0.74, 0.04, { color: 0xb8b2a2, roughness: 0.72 });
+      addBox(whiteSideTbl, 0.03, 0.03, 0.04, 0.21, 0.74, -0.04, { color: 0xffaa33, emissive: 0xcc7711, emissiveIntensity: 1.1 });
+      // Small brown supply box tucked on floor right side underneath table
+      addBox(whiteSideTbl, 0.52, 0.38, 0.48, 0.02, 0.24, 0.62, { color: 0x7c5f3f, roughness: 0.95 });
+      room.add(whiteSideTbl);
 
-      // Old Computer CRT Desk (against left wall next to safe)
+      // 3) Compact Retro Beige CRT Computer Desk (brown-rectangle size, right beside shortened blue tarp)
       const pcDesk = new THREE.Group();
-      pcDesk.position.set(-3.22, 0, -0.22);
-      addBox(pcDesk, 1.18, 0.1, 1.75, 0, 1.02, 0, { map: deskWoodTex });
-      addBox(pcDesk, 1.1, 0.96, 0.1, 0, 0.54, -0.8);
-      addBox(pcDesk, 1.1, 0.96, 0.1, 0, 0.54, 0.8);
-      // Beige retro CRT Monitor
-      addBox(pcDesk, 0.62, 0.56, 0.64, -0.15, 1.36, -0.28, { color: 0xbcb6a4, roughness: 0.7 });
-      addBox(pcDesk, 0.06, 0.42, 0.48, 0.16, 1.38, -0.28, { color: 0x2a3136, emissive: 0x162228, emissiveIntensity: 0.4 });
-      addBox(pcDesk, 0.36, 0.12, 0.48, 0.02, 1.12, -0.28, { color: 0xaca593 }); // desktop PC base
+      pcDesk.position.set(-3.66, 0, 1.58);
+      // Light-grey/beige top + enclosed wooden front divider + side panel
+      addBox(pcDesk, 1.16, 0.09, 1.18, 0, 1.02, 0, { color: 0xbcb8ae, roughness: 0.78 });
+      addBox(pcDesk, 1.14, 1.24, 0.09, 0, 0.68, 0.58, { color: 0x5c422c, roughness: 0.88 }); // tall front wood board
+      addBox(pcDesk, 1.08, 0.94, 0.07, 0, 0.54, -0.56, { color: 0x45494d });
+      addBox(pcDesk, 0.08, 0.94, 1.12, -0.52, 0.54, 0, { color: 0x3b3e42 });
+      // Beige retro CRT Monitor + desktop PC base
+      addBox(pcDesk, 0.54, 0.48, 0.52, -0.16, 1.36, 0.16, { color: 0xc2bcab, roughness: 0.68 });
+      addBox(pcDesk, 0.06, 0.34, 0.40, 0.12, 1.38, 0.16, { color: 0x252d33, emissive: 0x16242b, emissiveIntensity: 0.45 });
+      addBox(pcDesk, 0.36, 0.11, 0.48, -0.02, 1.12, 0.16, { color: 0xb0a998 });
       // Keyboard
-      addBox(pcDesk, 0.24, 0.05, 0.62, 0.36, 1.1, -0.22, { color: 0xd0cbb8 });
-      // PC Tower under desk
-      addBox(pcDesk, 0.45, 0.72, 0.32, 0.08, 0.46, 0.38, { color: 0x25282e, metalness: 0.3 });
-      // Old radio deck on CRT desk
-      addBox(pcDesk, 0.48, 0.24, 0.58, -0.08, 1.2, 0.48, { color: 0x2a2e33, metalness: 0.4 });
-      addBox(pcDesk, 0.04, 0.08, 0.26, 0.17, 1.24, 0.48, { color: 0x4b9e6c, emissive: 0x225533, emissiveIntensity: 0.8 });
-      // Cardboard box between CRT desk & safe
-      addBox(pcDesk, 0.62, 0.42, 0.56, -0.15, 0.32, -0.35, { color: 0x7c5f3f, roughness: 0.95 });
+      addBox(pcDesk, 0.22, 0.045, 0.52, 0.28, 1.085, 0.16, { color: 0xd4cfc0 });
+      // Dark radio/comms deck on back half of compact CRT desk
+      addBox(pcDesk, 0.46, 0.2, 0.46, -0.06, 1.165, -0.32, { color: 0x24282e, metalness: 0.45 });
+      addBox(pcDesk, 0.04, 0.065, 0.22, 0.18, 1.19, -0.32, { color: 0x4b9e6c, emissive: 0x225533, emissiveIntensity: 0.9 });
+      addCyl(pcDesk, 0.075, 0.16, 0.13, 10, -0.04, 1.32, -0.32, { color: 0x303338, metalness: 0.5 });
+      // (PC towers moved underneath extended white side table)
       room.add(pcDesk);
 
+      // 4) Front-left supply cabinet / cot covered with SHORTENED blue tarp & metal bedrail
+      const blueTarpGroup = new THREE.Group();
+      blueTarpGroup.position.set(-3.56, 0, 2.74);
+      addBox(blueTarpGroup, 1.24, 1.02, 1.02, 0, 0.6, 0, { color: 0x4d4338, roughness: 0.9 });
+      // 2 cabinet doors on front side
+      addBox(blueTarpGroup, 0.04, 0.72, 0.38, 0.63, 0.58, -0.22, { color: 0x3d352c });
+      addBox(blueTarpGroup, 0.04, 0.72, 0.38, 0.63, 0.58, 0.22, { color: 0x3d352c });
+      addBox(blueTarpGroup, 0.05, 0.16, 0.04, 0.66, 0.66, -0.06, { color: 0x8d8272 });
+      addBox(blueTarpGroup, 0.05, 0.16, 0.04, 0.66, 0.66, 0.06, { color: 0x8d8272 });
+      // Draped messy blue tarp shortened to fit 1.02 Z-depth
+      addBox(blueTarpGroup, 1.32, 0.38, 0.94, -0.02, 1.18, -0.06, { color: 0x2a5178, roughness: 0.85 }, 0.05, 0, -0.05);
+      addBox(blueTarpGroup, 1.20, 0.40, 0.38, -0.04, 1.04, -0.44, { color: 0x214061, roughness: 0.88 }, 0.22, 0, 0);
+      addBox(blueTarpGroup, 0.30, 0.58, 0.82, 0.58, 0.9, -0.08, { color: 0x244769, roughness: 0.88 }, 0, 0, -0.18);
+      // Folded dark cloth & papers on front edge
+      addBox(blueTarpGroup, 0.42, 0.06, 0.30, 0.18, 1.13, 0.28, { color: 0x282d33 }, 0, 0.24, 0);
+      addBox(blueTarpGroup, 0.28, 0.02, 0.22, 0.34, 1.12, 0.36, { color: 0xd9d2be }, 0, -0.18, 0);
+      // Metal bedrail frame at front edge
+      addBox(blueTarpGroup, 0.06, 0.46, 0.06, 0.54, 1.32, 0.48, { color: 0x8a9096, metalness: 0.72 });
+      addBox(blueTarpGroup, 1.08, 0.06, 0.06, 0.02, 1.52, 0.48, { color: 0x8a9096, metalness: 0.72 });
+      addBox(blueTarpGroup, 0.06, 0.46, 0.06, -0.50, 1.32, 0.48, { color: 0x8a9096, metalness: 0.72 });
+      room.add(blueTarpGroup);
+
       // -------------------------------------------------------------
-      // BACK WALL: Tall Dark Filing Cabinet / Drawers (서랍장) + Radio Shelf + CCTV Monitors + Posters + Draped Tarp
+      // BACK-LEFT EQUIPMENT SHELF (LOWERED height, flush against back wall)
       // -------------------------------------------------------------
-      // Tall Dark Filing Cabinet (서랍장)
-      const drawerCab = new THREE.Group();
-      drawerCab.position.set(-1.68, 0, -3.15);
-      addBox(drawerCab, 1.05, 2.28, 0.78, 0, 1.22, 0, { color: 0x26282e, roughness: 0.7, metalness: 0.4 });
-      for (let i = 0; i < 6; i++) {
-        const y = 0.36 + i * 0.34;
-        addBox(drawerCab, 0.94, 0.28, 0.06, 0, y, 0.4, { color: 0x32353d, metalness: 0.35 });
-        addBox(drawerCab, 0.26, 0.04, 0.06, 0, y + 0.02, 0.44, { color: 0xa4acb5, metalness: 0.75 });
-        addBox(drawerCab, 0.16, 0.08, 0.03, -0.28, y + 0.02, 0.43, { color: 0xd9d2be }); // white label tag
+      const equipRack = new THREE.Group();
+      // Placed FLUSH on top of extended white side table (top y = 1.065, local leg bottom = 0.05)
+      equipRack.scale.set(0.88, 0.82, 0.88);
+      equipRack.rotation.y = Math.PI / 2;
+      equipRack.position.set(-3.76, 1.065 - 0.05 * 0.82, -0.06);
+      // Sturdy dark frame + wooden shelves (lowered: posts 1.54 instead of 1.98)
+      [[-0.92, -0.35], [0.92, -0.35], [-0.92, 0.35], [0.92, 0.35]].forEach(([lx, lz]) => {
+        addBox(equipRack, 0.07, 1.54, 0.07, lx, 0.82, lz, { color: 0x2c2e32, metalness: 0.5 });
+      });
+      addBox(equipRack, 1.96, 0.07, 0.78, 0, 1.52, 0, { color: 0x5c4632, roughness: 0.86 }); // top shelf
+      addBox(equipRack, 1.96, 0.07, 0.78, 0, 0.98, 0, { color: 0x523e2c, roughness: 0.86 }); // mid shelf
+      addBox(equipRack, 1.96, 0.07, 0.78, 0, 0.44, 0, { color: 0x453526, roughness: 0.88 }); // low shelf
+
+      // Top shelf (y = 1.52):
+      // (a) Red rolled sleeping bag
+      addCyl(equipRack, 0.15, 0.15, 0.68, 12, 0.56, 1.70, -0.02, { color: 0xa62626, roughness: 0.9 }, 0, 0, Math.PI / 2);
+      addBox(equipRack, 0.05, 0.32, 0.32, 0.40, 1.70, -0.02, { color: 0x1b1c1f });
+      addBox(equipRack, 0.05, 0.32, 0.32, 0.70, 1.70, -0.02, { color: 0x1b1c1f });
+      // (b) Olive-green rolled sleeping bag
+      addCyl(equipRack, 0.13, 0.13, 0.58, 12, -0.58, 1.68, 0.02, { color: 0x425238, roughness: 0.92 }, 0, 0.12, Math.PI / 2);
+      addBox(equipRack, 0.04, 0.28, 0.28, -0.72, 1.68, 0.02, { color: 0x1b1c1f });
+      addBox(equipRack, 0.04, 0.28, 0.28, -0.44, 1.68, 0.02, { color: 0x1b1c1f });
+      // (c) Warm glowing round bulb lamp
+      const bulbLamp = new THREE.Group();
+      bulbLamp.position.set(-0.24, 1.56, 0.12);
+      addCyl(bulbLamp, 0.1, 0.12, 0.06, 12, 0, 0.03, 0, { color: 0x2a2d32, metalness: 0.65 });
+      addCyl(bulbLamp, 0.05, 0.056, 0.1, 12, 0, 0.1, 0, { color: 0xc2a256, metalness: 0.8 });
+      const bulbGlowMat = new THREE.MeshStandardMaterial({
+        color: 0xfff5d6,
+        emissive: 0xffc864,
+        emissiveIntensity: 2.25,
+        roughness: 0.12
+      });
+      const bulbSphere = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 14), bulbGlowMat);
+      bulbSphere.position.set(0, 0.25, 0);
+      bulbLamp.add(bulbSphere);
+      equipRack.add(bulbLamp);
+
+      // (d) 2 Animated Glass Snow Globes!
+      const snowFlakes = [];
+      function createSnowGlobe(px, py, pz, scale, treeColor, baseColor, hasHouse) {
+        const g = new THREE.Group();
+        g.position.set(px, py, pz);
+        g.scale.setScalar(scale);
+        addCyl(g, 0.11, 0.135, 0.09, 12, 0, 0.045, 0, { color: baseColor, roughness: 0.48 });
+        addCyl(g, 0.115, 0.115, 0.02, 12, 0, 0.095, 0, { color: 0xc9a84c, metalness: 0.75 });
+        addCyl(g, 0.095, 0.1, 0.03, 12, 0, 0.11, 0, { color: 0xf4f8fc, roughness: 0.9 });
+        addCyl(g, 0.0, 0.044, 0.12, 8, -0.02, 0.18, -0.01, { color: treeColor, roughness: 0.85 });
+        if (hasHouse) {
+          addBox(g, 0.05, 0.044, 0.05, 0.03, 0.145, 0.02, { color: 0xd9d2c5 });
+          addBox(g, 0.054, 0.02, 0.054, 0.03, 0.175, 0.02, { color: 0x9e3232 });
+        }
+        const globeGlass = new THREE.Mesh(
+          new THREE.SphereGeometry(0.135, 16, 14),
+          new THREE.MeshStandardMaterial({
+            color: 0xdcf2ff, emissive: 0x5c8ab0, emissiveIntensity: 0.25,
+            transparent: true, opacity: 0.42, roughness: 0.08
+          })
+        );
+        globeGlass.position.set(0, 0.21, 0);
+        g.add(globeGlass);
+        for (let i = 0; i < 8; i++) {
+          const sf = new THREE.Mesh(
+            new THREE.BoxGeometry(0.014, 0.014, 0.014),
+            new THREE.MeshBasicMaterial({ color: 0xffffff })
+          );
+          sf.userData = {
+            ang: (i / 8) * Math.PI * 2 + px,
+            rad: 0.03 + (i % 3) * 0.025,
+            yBase: 0.15 + (i % 4) * 0.04,
+            spd: 0.0014 + (i % 3) * 0.0005
+          };
+          sf.position.set(Math.cos(sf.userData.ang) * sf.userData.rad, sf.userData.yBase, Math.sin(sf.userData.ang) * sf.userData.rad);
+          g.add(sf);
+          snowFlakes.push(sf);
+        }
+        return g;
       }
-      // Red rolled sleeping bag & cardboard boxes on top of drawer cabinet
-      addCyl(drawerCab, 0.18, 0.18, 0.86, 10, 0.05, 2.54, 0, { color: 0x992626, roughness: 0.9 }, 0, 0, Math.PI / 2);
-      addBox(drawerCab, 0.12, 0.1, 0.38, -0.2, 2.54, 0, { color: 0x1e1f24 });
-      addBox(drawerCab, 0.12, 0.1, 0.38, 0.28, 2.54, 0, { color: 0x1e1f24 });
-      room.add(drawerCab);
+      equipRack.add(createSnowGlobe(0.06, 1.56, 0.18, 0.88, 0x2f5f3c, 0x3b2416, true));
+      equipRack.add(createSnowGlobe(0.30, 1.56, 0.20, 0.74, 0x3a6b8c, 0x1c1e24, false));
 
-      // Wooden Radio & Megaphone Shelf mounted on back wall left-center
-      const shelf = new THREE.Group();
-      shelf.position.set(-0.55, 1.92, -3.32);
-      addBox(shelf, 2.05, 0.1, 0.58, 0, 0, 0, { map: deskWoodTex });
-      // Retro radio receiver + glowing oil lantern
-      addBox(shelf, 0.72, 0.42, 0.42, -0.45, 0.26, 0, { color: 0x43484f, metalness: 0.4 });
-      addBox(shelf, 0.32, 0.14, 0.04, -0.58, 0.28, 0.22, { color: 0x82b8d9, emissive: 0x2c6080, emissiveIntensity: 0.6 });
-      addCyl(shelf, 0.02, 0.02, 0.75, 6, -0.78, 0.68, -0.1, { color: 0x1b1d21 }); // antenna
-      // Small vintage amber oil lantern
-      addCyl(shelf, 0.09, 0.12, 0.12, 8, -0.95, 0.12, 0.12, { color: 0x2a2c30 });
-      addCyl(shelf, 0.08, 0.08, 0.22, 8, -0.95, 0.28, 0.12, { color: 0xffb84d, emissive: 0xff9a1f, emissiveIntensity: 1.5 });
-      addCyl(shelf, 0.1, 0.09, 0.08, 8, -0.95, 0.42, 0.12, { color: 0x2a2c30 });
-
-      // **MUST-HAVE: MEGAPHONE (메가폰) right on shelf edge, clearly visible red & white!**
+      // Mid shelf (y = 0.98): stacked radio decks + oscilloscope box + white/red megaphone
+      addBox(equipRack, 0.58, 0.20, 0.44, -0.50, 1.11, -0.04, { color: 0x262b30, metalness: 0.45 });
+      addBox(equipRack, 0.52, 0.15, 0.04, -0.50, 1.11, 0.19, { color: 0x16191c });
+      addBox(equipRack, 0.20, 0.055, 0.02, -0.62, 1.14, 0.215, { color: 0x56ff6a, emissive: 0x229944, emissiveIntensity: 1.2 });
+      addBox(equipRack, 0.58, 0.18, 0.44, -0.50, 1.30, -0.04, { color: 0x2c3035, metalness: 0.4 });
+      addBox(equipRack, 0.52, 0.28, 0.42, 0.16, 1.15, -0.06, { color: 0x80878b, metalness: 0.55 });
+      addBox(equipRack, 0.26, 0.18, 0.04, 0.08, 1.16, 0.16, { color: 0x1b2429, emissive: 0x12302a, emissiveIntensity: 0.6 });
+      // White & Red Megaphone on right edge of mid shelf
       const mega = new THREE.Group();
-      mega.position.set(0.58, 0.26, 0.14);
-      mega.rotation.y = 0.45;
-      addCyl(mega, 0.22, 0.09, 0.38, 12, 0, 0.08, 0.08, { color: 0xeaeae6, roughness: 0.4 }, Math.PI / 2, 0, 0);
-      addCyl(mega, 0.23, 0.21, 0.08, 12, 0, 0.08, 0.26, { color: 0xd92626, roughness: 0.4 }, Math.PI / 2, 0, 0); // red rim
-      addCyl(mega, 0.09, 0.07, 0.14, 10, 0, 0.08, -0.16, { color: 0xd92626, roughness: 0.45 }, Math.PI / 2, 0, 0); // rear cap
-      addBox(mega, 0.07, 0.22, 0.09, 0, -0.06, -0.08, { color: 0x26282e }, 0.25, 0, 0); // handle
-      shelf.add(mega);
-      room.add(shelf);
+      mega.position.set(0.72, 1.20, 0.20);
+      mega.rotation.set(Math.PI, -0.45, 0.12);
+      addCyl(mega, 0.13, 0.055, 0.26, 12, 0, 0.05, 0.05, { color: 0xf0efeb, roughness: 0.38 }, Math.PI / 2, 0, 0);
+      addCyl(mega, 0.14, 0.13, 0.045, 12, 0, 0.05, 0.18, { color: 0xd92626, roughness: 0.38 }, Math.PI / 2, 0, 0);
+      addCyl(mega, 0.055, 0.045, 0.09, 10, 0, 0.05, -0.11, { color: 0xd92626, roughness: 0.42 }, Math.PI / 2, 0, 0);
+      addBox(mega, 0.048, 0.14, 0.058, 0, -0.05, -0.05, { color: 0x222428 }, 0.24, 0, 0);
+      equipRack.add(mega);
 
-      // Wall CCTV Monitors Grid (6 dark screens on back wall!)
+      // Lower shelf (y = 0.44): metal supply box + small storage drawers
+      addBox(equipRack, 0.54, 0.28, 0.42, -0.44, 0.61, 0, { color: 0x5d646b, metalness: 0.65 });
+      addBox(equipRack, 0.68, 0.32, 0.44, 0.34, 0.63, -0.02, { color: 0x8b8473, roughness: 0.8 });
+      room.add(equipRack);
+
+      // -------------------------------------------------------------
+      // BACK-LEFT COMMUNICATION CONSOLE (fills wall spot nicely)
+      // -------------------------------------------------------------
+      const commsConsole = new THREE.Group();
+      commsConsole.position.set(-1.58, 0, -3.42);
+      // Heavy steel low console bench
+      addBox(commsConsole, 2.02, 0.08, 0.76, 0, 0.90, 0, { color: 0x3b4046, roughness: 0.7, metalness: 0.45 });
+      [[-0.94, -0.32], [0.94, -0.32], [-0.94, 0.32], [0.94, 0.32]].forEach(([lx, lz]) => {
+        addBox(commsConsole, 0.07, 0.88, 0.07, lx, 0.45, lz, { color: 0x26292e, metalness: 0.55 });
+      });
+      addBox(commsConsole, 1.92, 0.05, 0.64, 0, 0.24, 0, { color: 0x2c3035, metalness: 0.4 });
+      // (a) Left dual-stacked HF/VHF Military Radio Transceiver
+      addBox(commsConsole, 0.62, 0.24, 0.48, -0.60, 1.06, -0.04, { color: 0x23282d, metalness: 0.5 });
+      addBox(commsConsole, 0.56, 0.18, 0.04, -0.60, 1.06, 0.21, { color: 0x15181c });
+      addBox(commsConsole, 0.22, 0.06, 0.02, -0.72, 1.09, 0.235, { color: 0x56ff6a, emissive: 0x229944, emissiveIntensity: 1.35 });
+      addCyl(commsConsole, 0.032, 0.032, 0.04, 10, -0.44, 1.06, 0.235, { color: 0x80878f, metalness: 0.7 }, Math.PI / 2, 0, 0);
+      addCyl(commsConsole, 0.024, 0.024, 0.04, 10, -0.35, 1.06, 0.235, { color: 0xb83838, metalness: 0.4 }, Math.PI / 2, 0, 0);
+      addBox(commsConsole, 0.56, 0.20, 0.44, -0.60, 1.28, -0.06, { color: 0x2e343a, metalness: 0.48 });
+      addBox(commsConsole, 0.18, 0.05, 0.02, -0.70, 1.30, 0.17, { color: 0xffaa33, emissive: 0xcc7711, emissiveIntensity: 1.15 });
+      // Twin telescoping whip antennas behind radio
+      addCyl(commsConsole, 0.012, 0.018, 1.05, 8, -0.82, 1.80, -0.22, { color: 0x9aa2ab, metalness: 0.8 });
+      addCyl(commsConsole, 0.010, 0.016, 0.86, 8, -0.38, 1.70, -0.22, { color: 0x8f97a0, metalness: 0.8 });
+      // (b) Center Retro Green-Phosphor Signal Oscilloscope / Radar Monitor
+      addBox(commsConsole, 0.56, 0.44, 0.46, 0.06, 1.16, -0.06, { color: 0x5c6268, roughness: 0.58, metalness: 0.45 });
+      addBox(commsConsole, 0.34, 0.24, 0.04, 0.00, 1.19, 0.18, { color: 0x162b22, emissive: 0x278f5c, emissiveIntensity: 0.95 });
+      for (let i = 0; i < 3; i++) {
+        addCyl(commsConsole, 0.024, 0.024, 0.03, 8, 0.24, 1.26 - i * 0.08, 0.18, { color: 0x24282e }, Math.PI / 2, 0, 0);
+      }
+      // (c) Right Field Telephone Switchboard + Walkie-Talkie Charger Dock
+      addBox(commsConsole, 0.42, 0.16, 0.38, 0.68, 1.02, -0.04, { color: 0x3b4238, roughness: 0.72 });
+      addBox(commsConsole, 0.26, 0.07, 0.10, 0.68, 1.13, -0.06, { color: 0x1d2024 }); // handset
+      addBox(commsConsole, 0.24, 0.10, 0.18, 0.68, 0.99, 0.22, { color: 0x23272c, metalness: 0.5 }); // charger dock
+      addBox(commsConsole, 0.07, 0.22, 0.06, 0.62, 1.11, 0.22, { color: 0x1b1e22 }); // walkie 1
+      addCyl(commsConsole, 0.008, 0.01, 0.16, 6, 0.62, 1.29, 0.22, { color: 0x16181c });
+      addBox(commsConsole, 0.07, 0.22, 0.06, 0.74, 1.11, 0.22, { color: 0x2b302a }); // walkie 2
+      addCyl(commsConsole, 0.008, 0.01, 0.16, 6, 0.74, 1.29, 0.22, { color: 0x16181c });
+      // (d) Lower bench steel ammo/comms junction crates
+      addBox(commsConsole, 0.58, 0.32, 0.44, -0.52, 0.43, 0, { color: 0x454c42, metalness: 0.45 });
+      addBox(commsConsole, 0.50, 0.30, 0.40, 0.24, 0.42, 0, { color: 0x32363c, metalness: 0.5 });
+      addBox(commsConsole, 0.04, 0.04, 0.05, 0.49, 0.48, 0.12, { color: 0xff4040, emissive: 0xcc2222, emissiveIntensity: 1.3 });
+      room.add(commsConsole);
+
+      // -------------------------------------------------------------
+      // BACK WALL: Hawaii/Beach Posters + 2x3 CCTV Monitor Grid + Draped Plastic Curtain
+      //            + 4-Door Glass Sliding Cabinet (미닫이 서랍장) with Comms Radio & Electric Kettle
+      //            + Standing Floor Lamp + Far-Right Safe with 5 Liquor Bottles
+      // -------------------------------------------------------------
+      // Overlapping colorful Hawaii & coastal posters pinned left of CCTV monitors
+      addBox(room, 0.64, 0.84, 0.02, -0.82, 2.78, -D / 2 + 0.04, { map: posterBeachTex('#74c7e8', '#b8e4f0', '#1d82ab', '#ffe066') }, 0, 0, -0.04);
+      addBox(room, 0.54, 0.72, 0.02, -0.36, 2.72, -D / 2 + 0.055, { map: posterBeachTex('#f4a261', '#ffd6a5', '#2a7f9e', '#fff3b0') }, 0, 0, 0.07);
+      addBox(room, 0.46, 0.64, 0.02, -0.14, 2.18, -D / 2 + 0.068, { map: posterBeachTex('#4ea8de', '#90e0ef', '#0077b6', '#ffbe0b') }, 0, 0, -0.03);
+      addBox(room, 0.56, 0.44, 0.02, -0.74, 2.16, -D / 2 + 0.06, { map: posterRetroTex('#c9c0ab', '#457b9d', '#e76f51') }, 0, 0, 0.04);
+      addBox(room, 0.48, 0.36, 0.02, -1.22, 2.58, -D / 2 + 0.04, { map: posterRetroTex('#9faeb0', '#2b4a5e', '#d9a05b') }, 0, 0, -0.06);
+
+      // Wall CCTV Monitors Grid (2 rows x 3 cols)
       const monGrid = new THREE.Group();
-      monGrid.position.set(1.1, 2.75, -D / 2 + 0.08);
+      monGrid.position.set(0.88, 2.66, -D / 2 + 0.09);
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 3; c++) {
           const x = (c - 1) * 0.92;
           const y = r * 0.64;
-          addBox(monGrid, 0.84, 0.56, 0.1, x, y, 0, { color: 0x1c1e22, roughness: 0.6 });
+          addBox(monGrid, 0.84, 0.56, 0.1, x, y, 0, { color: 0x1a1c20, roughness: 0.58 });
           addBox(monGrid, 0.74, 0.46, 0.04, x, y, 0.04, {
-            color: (r === 0 && c === 2) ? 0x1b2b30 : 0x101316,
-            emissive: (r === 0 && c === 2) ? 0x142b33 : 0x05080a,
-            emissiveIntensity: 0.6,
+            color: (r === 0 && c === 2) ? 0x1e353d : (r === 0 && c === 1 ? 0x18262b : 0x101316),
+            emissive: (r === 0 && c === 2) ? 0x163840 : 0x05080a,
+            emissiveIntensity: 0.72,
             roughness: 0.25
           });
         }
       }
       room.add(monGrid);
 
-      // Faded overlapping posters pinned on back wall (left of monitors)
-      addBox(room, 0.58, 0.78, 0.02, -0.25, 2.72, -D / 2 + 0.04, { map: posterTex('#c7beaa', '#5b7268', '#3c403c') }, 0, 0, -0.05);
-      addBox(room, 0.48, 0.68, 0.02, 0.18, 2.66, -D / 2 + 0.06, { map: posterTex('#d1b99a', '#8f523a', '#35322e') }, 0, 0, 0.08);
-      addBox(room, 0.52, 0.42, 0.02, -0.1, 2.15, -D / 2 + 0.07, { map: posterTex('#a8b6b8', '#46585c', '#2b2d2e') }, 0, 0, 0.03);
-
-      // Low Glass-Door Storage Cabinet / Credenza along right-back wall
-      const lowCab = new THREE.Group();
-      lowCab.position.set(1.55, 0, -3.12);
-      addBox(lowCab, 2.75, 1.02, 0.76, 0, 0.6, 0, { color: 0x5c665d, roughness: 0.8 });
-      // 3 glass-front doors showing dark clutter inside
-      for (let i = 0; i < 3; i++) {
-        const dx = (i - 1) * 0.88;
-        addBox(lowCab, 0.8, 0.78, 0.05, dx, 0.6, 0.37, { color: 0x8ea39e, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.42 });
-        addBox(lowCab, 0.7, 0.14, 0.36, dx, 0.4, 0.12, { color: 0x3b352c }); // stacked books inside
-      }
-      // Clutter on top: radio, coffee pot, kettle, wrapped rifle/bag
-      addBox(lowCab, 0.56, 0.26, 0.36, -0.92, 1.24, 0.04, { color: 0x31363d, metalness: 0.4 });
-      addBox(lowCab, 0.85, 0.16, 0.24, -0.05, 1.18, 0.05, { color: 0x7a5c3d, roughness: 0.9 }, 0, 0.08, 0);
-      addCyl(lowCab, 0.11, 0.13, 0.28, 10, 0.78, 1.26, 0.05, { color: 0x9aa3ab, metalness: 0.8, roughness: 0.25 }); // kettle
-      addCyl(lowCab, 0.1, 0.11, 0.25, 10, 1.08, 1.24, 0.08, { color: 0x2a2c30, roughness: 0.35 }); // coffee maker
-      room.add(lowCab);
-
-      // Torn Semi-Transparent Draped Tarp hanging behind right floor lamp
+      // Torn Semi-Transparent Draped Plastic Curtain (비닐커텐) hanging over sliding cabinet & floor lamp
       const tarpMat = new THREE.MeshStandardMaterial({
         map: tarpTex,
         transparent: true,
-        opacity: 0.68,
-        roughness: 0.75,
+        opacity: 0.62,
+        roughness: 0.72,
         side: THREE.DoubleSide
       });
-      const tarp1 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.35), tarpMat);
-      tarp1.position.set(2.55, 2.55, -D / 2 + 0.18);
-      tarp1.rotation.z = -0.04;
-      room.add(tarp1);
-      const tarp2 = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.65), tarpMat);
-      tarp2.position.set(3.8, 2.25, -D / 2 + 0.45);
-      tarp2.rotation.y = -0.35;
-      tarp2.rotation.z = 0.08;
-      room.add(tarp2);
+      const tarpMain = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 2.18), tarpMat);
+      tarpMain.position.set(2.96, 2.72, -D / 2 + 0.20);
+      tarpMain.rotation.z = -0.03;
+      room.add(tarpMain);
+      const tarpDrapeL = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.65), tarpMat);
+      tarpDrapeL.position.set(2.1, 2.66, -D / 2 + 0.30);
+      tarpDrapeL.rotation.y = 0.24;
+      tarpDrapeL.rotation.z = 0.07;
+      room.add(tarpDrapeL);
+      const tarpDrapeR = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.05), tarpMat);
+      tarpDrapeR.position.set(3.85, 2.55, -D / 2 + 0.42);
+      tarpDrapeR.rotation.y = -0.32;
+      tarpDrapeR.rotation.z = -0.06;
+      room.add(tarpDrapeR);
 
-      // Right-corner Standing Floor Lamp (Warm glowing!)
+      // **USER REQ #3: 4-Door Glass Sliding Cabinet (미닫이 서랍장) right under the plastic curtain!**
+      const slideCab = new THREE.Group();
+      slideCab.position.set(1.48, 0, -3.46);
+      // Olive-grey/mint-sage outer carcass & slightly warm grey top
+      addBox(slideCab, 2.76, 0.96, 0.68, 0, 0.56, 0, { color: 0x5c6b64, roughness: 0.8 });
+      addBox(slideCab, 2.84, 0.08, 0.72, 0, 1.07, 0, { color: 0x6b6f63, roughness: 0.75 });
+      // Dark interior cavity visible through glass doors
+      addBox(slideCab, 2.6, 0.78, 0.56, 0, 0.56, 0.05, { color: 0x222624, roughness: 0.95 });
+      // Interior wooden shelf dividing upper & lower rows
+      addBox(slideCab, 2.56, 0.04, 0.5, 0, 0.58, 0.06, { color: 0x4b4238 });
+      // Interior books, binders, folders & supply boxes behind the glass
+      const bookColors = [0x8c3a32, 0x3b5978, 0xc7a354, 0x3d5c43, 0x6e6a5e, 0x7d4c3b];
+      for (let i = 0; i < 16; i++) {
+        const bx = -1.16 + i * 0.145;
+        const bh = 0.22 + (i % 3) * 0.04;
+        addBox(slideCab, 0.09, bh, 0.26, bx, 0.6 + bh / 2, 0.12, { color: bookColors[i % bookColors.length], roughness: 0.88 });
+      }
+      // Lower row boxes & stacked binders
+      addBox(slideCab, 0.56, 0.24, 0.36, -0.82, 0.32, 0.12, { color: 0x7a6850 });
+      addBox(slideCab, 0.48, 0.28, 0.36, -0.18, 0.34, 0.12, { color: 0x46524c });
+      addBox(slideCab, 0.62, 0.2, 0.36, 0.52, 0.3, 0.12, { color: 0x8f8878 });
+      addBox(slideCab, 0.46, 0.26, 0.36, 1.02, 0.33, 0.12, { color: 0x5c4232 });
+      // 4 sliding glass door panes with slim aluminum frames & dark recessed pulls
+      const glassDoorMat = new THREE.MeshStandardMaterial({
+        color: 0x9ec0b5,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.12,
+        metalness: 0.15
+      });
+      [-0.96, -0.32, 0.32, 0.96].forEach((dx, idx) => {
+        const zOff = idx % 2 === 0 ? 0.345 : 0.32;
+        addBox(slideCab, 0.62, 0.82, 0.02, dx, 0.56, zOff, glassDoorMat);
+        // top/bottom/side slim rails
+        addBox(slideCab, 0.64, 0.04, 0.03, dx, 0.97, zOff, { color: 0x8c9690, metalness: 0.5 });
+        addBox(slideCab, 0.64, 0.04, 0.03, dx, 0.15, zOff, { color: 0x8c9690, metalness: 0.5 });
+        addBox(slideCab, 0.03, 0.84, 0.03, dx - 0.305, 0.56, zOff, { color: 0x8c9690, metalness: 0.5 });
+        addBox(slideCab, 0.03, 0.84, 0.03, dx + 0.305, 0.56, zOff, { color: 0x8c9690, metalness: 0.5 });
+        // vertical handle recess
+        addBox(slideCab, 0.03, 0.16, 0.035, dx + (idx % 2 === 0 ? 0.22 : -0.22), 0.58, zOff + 0.015, { color: 0x2a2e2c });
+      });
+
+      // **On top of sliding cabinet: (1) Communication Machine (통신기계)**
+      const cabComms = new THREE.Group();
+      cabComms.position.set(-0.98, 1.11, 0.02);
+      addBox(cabComms, 0.62, 0.28, 0.38, 0, 0.14, 0, { color: 0x2f3632, roughness: 0.55, metalness: 0.45 });
+      addBox(cabComms, 0.56, 0.22, 0.04, 0, 0.14, 0.19, { color: 0x1a1e20 });
+      addBox(cabComms, 0.22, 0.09, 0.02, -0.11, 0.18, 0.215, { color: 0x6dff8c, emissive: 0x26cc55, emissiveIntensity: 1.4 });
+      addBox(cabComms, 0.04, 0.04, 0.02, 0.14, 0.19, 0.215, { color: 0xff4040, emissive: 0xff2222, emissiveIntensity: 1.5 });
+      addCyl(cabComms, 0.032, 0.032, 0.035, 8, 0.08, 0.09, 0.215, { color: 0x8f98a1, metalness: 0.7 }, Math.PI / 2, 0, 0);
+      addCyl(cabComms, 0.032, 0.032, 0.035, 8, 0.18, 0.09, 0.215, { color: 0x8f98a1, metalness: 0.7 }, Math.PI / 2, 0, 0);
+      addCyl(cabComms, 0.015, 0.022, 0.68, 6, -0.22, 0.56, -0.1, { color: 0x1a1c20, metalness: 0.7 });
+      slideCab.add(cabComms);
+
+      // (2) Woven storage basket & rolled brown canvas/map bundle
+      addBox(slideCab, 0.36, 0.2, 0.32, -0.34, 1.21, 0.06, { color: 0x6e4e2e, roughness: 0.92 });
+      addCyl(slideCab, 0.11, 0.12, 0.96, 10, 0.22, 1.22, 0.02, { color: 0x9c7244, roughness: 0.9 }, 0, 0.06, Math.PI / 2);
+
+      // **On top of sliding cabinet: (3) Stainless-steel Electric Kettle (전기포트)**
+      const kettle = new THREE.Group();
+      kettle.position.set(0.84, 1.11, 0.08);
+      addCyl(kettle, 0.12, 0.125, 0.04, 12, 0, 0.02, 0, { color: 0x1d1f22, roughness: 0.4 }); // black base
+      addCyl(kettle, 0.095, 0.115, 0.24, 14, 0, 0.16, 0, { color: 0xc2c8cc, roughness: 0.25, metalness: 0.85 }); // steel body
+      addCyl(kettle, 0.095, 0.095, 0.03, 12, 0, 0.295, 0, { color: 0x1a1c20 }); // lid
+      addBox(kettle, 0.04, 0.18, 0.06, -0.11, 0.17, 0, { color: 0x1c1e21 }); // handle
+      addBox(kettle, 0.045, 0.06, 0.045, 0.1, 0.25, 0, { color: 0xc2c8cc, metalness: 0.85 }, 0, 0, -0.45); // spout
+      addBox(kettle, 0.02, 0.025, 0.02, 0, 0.055, 0.115, { color: 0xff5a1f, emissive: 0xff3b00, emissiveIntensity: 1.5 }); // power LED
+      slideCab.add(kettle);
+
+      // (4) Drip coffee maker & glass carafe right next to electric kettle
+      const coffee = new THREE.Group();
+      coffee.position.set(1.18, 1.11, 0.04);
+      addBox(coffee, 0.2, 0.34, 0.24, 0, 0.17, -0.02, { color: 0x22252a, roughness: 0.45 });
+      addCyl(coffee, 0.085, 0.092, 0.16, 12, 0, 0.09, 0.07, { color: 0x24160c, transparent: true, opacity: 0.78, roughness: 0.15 });
+      addCyl(coffee, 0.086, 0.086, 0.02, 12, 0, 0.18, 0.07, { color: 0x181a1c });
+      slideCab.add(coffee);
+
+      room.add(slideCab);
+
+      // Warm Standing Floor Lamp (positioned in front of/beside safeR, between slideCab and safeR)
       const lamp = new THREE.Group();
-      lamp.position.set(3.12, 0, -2.18);
-      addCyl(lamp, 0.24, 0.28, 0.08, 12, 0, 0.12, 0, { color: 0x5c4c3a, metalness: 0.5 });
-      addCyl(lamp, 0.035, 0.035, 2.15, 8, 0, 1.2, 0, { color: 0x6b5842, metalness: 0.5 });
+      lamp.position.set(3.16, 0, -2.56);
+      addCyl(lamp, 0.24, 0.28, 0.08, 12, 0, 0.12, 0, { color: 0x6e5a44, metalness: 0.55 });
+      addCyl(lamp, 0.035, 0.035, 2.15, 8, 0, 1.2, 0, { color: 0x7a644b, metalness: 0.55 });
       const shadeMat = new THREE.MeshStandardMaterial({
         color: 0xfff0c8,
         emissive: 0xffc66e,
-        emissiveIntensity: 1.5,
+        emissiveIntensity: 1.55,
         roughness: 0.6,
         side: THREE.DoubleSide
       });
@@ -639,93 +1397,192 @@
       lamp.add(shade);
       room.add(lamp);
 
-      // Far-right Steel Safe WITH Whiskey Bottles lined up on top!
+      // Far-right Steel Safe WITH 5 Liquor/Whiskey Bottles — FLUSH against back wall, door facing forward (+Z)!
       const safeR = new THREE.Group();
-      safeR.position.set(3.48, 0, -0.78);
-      addBox(safeR, 0.92, 1.25, 0.88, 0, 0.72, 0, { color: 0x585c63, roughness: 0.55, metalness: 0.55 });
-      addBox(safeR, 0.06, 0.14, 0.34, -0.47, 0.82, 0, { color: 0x2b2e33 });
-      addCyl(safeR, 0.07, 0.07, 0.08, 10, -0.48, 0.6, 0.14, { color: 0x9aa0a8, metalness: 0.8 }, 0, 0, Math.PI / 2);
-      // 4 whiskey/liquor bottles on top of right safe
-      const bottleColors = [0x8c551a, 0x3f6b32, 0x9e5e1f, 0x6e3a16];
-      bottleColors.forEach((col, idx) => {
-        const bx = -0.22 + (idx % 2) * 0.32;
-        const bz = -0.24 + idx * 0.16;
+      safeR.position.set(3.76, 0, -3.34);
+      safeR.rotation.y = Math.PI / 2;
+      addBox(safeR, 0.94, 1.26, 0.92, 0, 0.72, 0, { color: 0x565a61, roughness: 0.55, metalness: 0.55 });
+      addBox(safeR, 0.06, 0.14, 0.34, -0.48, 0.82, 0, { color: 0x2b2e33 });
+      addCyl(safeR, 0.075, 0.075, 0.08, 10, -0.49, 0.6, 0.16, { color: 0x9aa0a8, metalness: 0.8 }, 0, 0, Math.PI / 2);
+      const bottleSpecs = [
+        { x: -0.28, z: -0.26, c: 0x6e3a16, h: 0.34 },
+        { x: -0.02, z: -0.28, c: 0x3f6b32, h: 0.40 },
+        { x: 0.24, z: -0.22, c: 0x8c551a, h: 0.36 },
+        { x: -0.18, z: 0.08, c: 0x9e5e1f, h: 0.42 },
+        { x: 0.16, z: 0.14, c: 0x4d2a12, h: 0.32 }
+      ];
+      bottleSpecs.forEach((b) => {
         const bt = new THREE.Group();
-        bt.position.set(bx, 1.34, bz);
-        addCyl(bt, 0.07, 0.075, 0.34, 8, 0, 0.17, 0, { color: col, roughness: 0.2, transparent: true, opacity: 0.88 });
-        addCyl(bt, 0.028, 0.04, 0.14, 8, 0, 0.4, 0, { color: col, roughness: 0.2 });
-        addBox(bt, 0.11, 0.11, 0.11, 0, 0.14, 0, { color: 0xe6dac1 }); // label
+        bt.position.set(b.x, 1.35, b.z);
+        addCyl(bt, 0.065, 0.07, b.h, 8, 0, b.h / 2, 0, { color: b.c, roughness: 0.2, transparent: true, opacity: 0.88 });
+        addCyl(bt, 0.026, 0.036, 0.12, 8, 0, b.h + 0.06, 0, { color: b.c, roughness: 0.2 });
+        addBox(bt, 0.1, 0.11, 0.1, 0, b.h * 0.42, 0, { color: 0xe6dac1 });
         safeR.add(bt);
       });
       room.add(safeR);
 
       // -------------------------------------------------------------
-      // CENTER: LARGE CLUTTERED TABLE (테이블) + BIBLE (성경책) + WHISKEY BOTTLE & GLASS (위스키병과 위스키잔) + RED LANTERN
+      // CENTER: L-SHAPED MAIN DESK EXTENDED STRAIGHT TO THE LEFT WALL (matches Images 3 & 4!)
       // -------------------------------------------------------------
       const desk = new THREE.Group();
-      desk.position.set(-0.25, 0, -0.48);
+      desk.position.set(0.0, 0, 0.0);
 
-      // Main L-shaped battered desk tabletop
-      addBox(desk, 2.85, 0.12, 1.28, 0, 1.04, 0, { map: deskWoodTex, roughness: 0.88 });
-      addBox(desk, 1.28, 0.12, 1.05, 0.78, 1.04, 0.92, { map: deskWoodTex, roughness: 0.88 });
-      // Heavy dusty metal desk cabinets / legs
-      addBox(desk, 0.82, 0.98, 1.12, -0.95, 0.54, 0, { color: 0x3a403e, roughness: 0.8, metalness: 0.3 });
-      addBox(desk, 1.18, 0.98, 1.02, 0.78, 0.54, 0.88, { color: 0x3d4542, roughness: 0.85, metalness: 0.25 });
-      addBox(desk, 0.14, 0.98, 1.12, 1.32, 0.54, 0, { color: 0x2c302e });
+      // Solid weathered olive-slate panel material
+      const panelMat = new THREE.MeshStandardMaterial({ map: deskMetalTex, roughness: 0.82, metalness: 0.24 });
 
-      // Second CRT monitor on left side of main desk
-      addBox(desk, 0.64, 0.48, 0.12, -0.95, 1.42, -0.22, { color: 0x1c1e22 }, 0, 0.35, 0);
-      addBox(desk, 0.14, 0.24, 0.14, -0.95, 1.18, -0.28, { color: 0x181a1e });
+      // (A) LONG STRAIGHT WING reaching ALL THE WAY to the left wall (x = -4.28 to +0.26, z = -0.34 to +0.68)
+      addBox(desk, 4.54, 0.11, 1.02, -2.01, 1.04, 0.17, { map: deskWoodTex, roughness: 0.88 });
+      addBox(desk, 4.48, 0.92, 0.96, -2.01, 0.54, 0.17, panelMat);
+      addBox(desk, 4.52, 0.10, 1.00, -2.01, 0.11, 0.17, { color: 0x262928 });
 
-      // **MUST-HAVE: OPEN BIBLE (성경책) right in the center of the desk!**
+      // (B) FRONT-RIGHT DESK BLOCK (x = +0.26 to +1.52, z = -1.32 to +0.68)
+      addBox(desk, 1.26, 0.11, 2.00, 0.89, 1.04, -0.32, { map: deskWoodTex, roughness: 0.88 });
+      addBox(desk, 1.20, 0.92, 1.94, 0.89, 0.54, -0.32, panelMat);
+      addBox(desk, 1.24, 0.10, 1.98, 0.89, 0.11, -0.32, { color: 0x262928 });
+
+      // Subtle drawer seams & handles along front faces
+      for (let i = 0; i < 3; i++) {
+        const y = 0.34 + i * 0.25;
+        addBox(desk, 0.78, 0.03, 0.03, -0.78, y, 0.665, { color: 0x2b302e });
+        addBox(desk, 0.78, 0.03, 0.03, -2.18, y, 0.665, { color: 0x2b302e });
+        addBox(desk, 0.18, 0.03, 0.04, 0.89, y, 0.675, { color: 0x8e9690, metalness: 0.65 });
+      }
+
+      // ---- LEFT-EXTENSION DESK PROPS (dark monitor facing chair + small radio + papers) ----
+      addBox(desk, 0.62, 0.48, 0.09, -2.42, 1.40, 0.02, { color: 0x1a1c20 }, 0, 0.85, 0);
+      addBox(desk, 0.14, 0.24, 0.14, -2.45, 1.18, -0.02, { color: 0x16181c });
+      addBox(desk, 0.30, 0.14, 0.22, -3.12, 1.16, 0.26, { color: 0x282b30 });
+      addBox(desk, 0.26, 0.03, 0.32, -1.92, 1.11, 0.30, { color: 0xd8d2c0 }, 0, 0.2, 0);
+
+      // ---- CENTER DESK PROPS (Bible, M1911, TP Roll, Crystal Ashtray, Pill Bottle) ----
+      // Open Bible
       const bible = new THREE.Group();
-      bible.position.set(-0.08, 1.11, 0.08);
-      bible.rotation.y = 0.16;
-      addBox(bible, 0.66, 0.045, 0.46, 0, 0.02, 0, { color: 0x2b1914, roughness: 0.8 }); // dark leather cover
-      addBox(bible, 0.58, 0.04, 0.4, 0, 0.055, 0, { map: biblePageTex, roughness: 0.95 }); // open pages
-      addBox(bible, 0.03, 0.015, 0.48, 0.02, 0.075, 0.06, { color: 0xb81f1f }); // red bookmark ribbon
+      bible.position.set(-0.34, 1.11, 0.08);
+      bible.rotation.y = 0.14;
+      addBox(bible, 0.64, 0.045, 0.44, 0, 0.02, 0, { color: 0x2b1914, roughness: 0.8 });
+      addBox(bible, 0.56, 0.04, 0.38, 0, 0.055, 0, { map: biblePageTex, roughness: 0.95 });
+      addBox(bible, 0.03, 0.015, 0.46, 0.02, 0.075, 0.05, { color: 0xb81f1f });
       desk.add(bible);
 
-      // **MUST-HAVE: WHISKEY BOTTLE & WHISKEY GLASS (위스키병과 위스키잔) right beside the Bible!**
-      const whiskeySet = new THREE.Group();
-      whiskeySet.position.set(0.72, 1.1, 0.36);
-      // Square amber whiskey bottle
-      addBox(whiskeySet, 0.17, 0.34, 0.17, 0, 0.17, 0, { color: 0x8f4c14, roughness: 0.18, transparent: true, opacity: 0.9 });
-      addBox(whiskeySet, 0.18, 0.14, 0.18, 0, 0.15, 0, { color: 0xebdcb9 }); // cream vintage label
-      addCyl(whiskeySet, 0.04, 0.06, 0.12, 8, 0, 0.39, 0, { color: 0x8f4c14, roughness: 0.2 });
-      addCyl(whiskeySet, 0.045, 0.045, 0.05, 8, 0, 0.46, 0, { color: 0x24170f }); // cap
-      // Rocks whiskey glass with golden-amber liquid inside
-      addCyl(whiskeySet, 0.068, 0.058, 0.13, 10, 0.22, 0.065, 0.1, { color: 0xd9e8ee, roughness: 0.1, transparent: true, opacity: 0.46 });
-      addCyl(whiskeySet, 0.056, 0.052, 0.06, 10, 0.22, 0.04, 0.1, { color: 0xd98723, roughness: 0.15, transparent: true, opacity: 0.9 });
-      desk.add(whiskeySet);
+      // Colt M1911 Pistol
+      const m1911 = new THREE.Group();
+      m1911.position.set(-0.98, 1.115, 0.24);
+      m1911.rotation.set(0, 0.58, Math.PI / 2);
+      addBox(m1911, 0.055, 0.075, 0.34, 0, 0.03, 0, { color: 0x525861, roughness: 0.42, metalness: 0.72 });
+      addBox(m1911, 0.042, 0.04, 0.06, 0, 0.035, 0.19, { color: 0x383d45, metalness: 0.8 });
+      addBox(m1911, 0.05, 0.045, 0.22, 0, -0.025, -0.04, { color: 0x424852, roughness: 0.5, metalness: 0.65 });
+      addBox(m1911, 0.038, 0.05, 0.08, 0, -0.06, 0.01, { color: 0x353a42, metalness: 0.7 });
+      addBox(m1911, 0.056, 0.16, 0.085, 0, -0.1, -0.11, { color: 0x7c4a26, roughness: 0.65 }, -0.22, 0, 0);
+      addBox(m1911, 0.06, 0.13, 0.062, 0, -0.1, -0.11, { color: 0x693d1e, roughness: 0.7 }, -0.22, 0, 0);
+      desk.add(m1911);
 
-      // Glowing RED CAMPING LANTERN on desk (focal warm glow!)
+      // Toilet Paper Roll
+      const tpRoll = new THREE.Group();
+      tpRoll.position.set(-1.38, 1.1, 0.34);
+      addCyl(tpRoll, 0.105, 0.105, 0.19, 14, 0, 0.095, 0, { color: 0xf2f0ea, roughness: 0.92 });
+      addCyl(tpRoll, 0.042, 0.042, 0.195, 10, 0, 0.095, 0, { color: 0x8c6d4c, roughness: 0.95 });
+      addBox(tpRoll, 0.16, 0.008, 0.18, 0.11, 0.006, 0.06, { color: 0xf2f0ea, roughness: 0.92 }, 0, -0.35, 0);
+      desk.add(tpRoll);
+
+      // Crystal Ashtray + Cigarette Pack
+      const smokeSet = new THREE.Group();
+      smokeSet.position.set(-0.62, 1.1, 0.42);
+      addCyl(smokeSet, 0.12, 0.1, 0.05, 8, 0, 0.025, 0, {
+        color: 0xdff2ff, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.56
+      });
+      addCyl(smokeSet, 0.09, 0.085, 0.016, 8, 0, 0.03, 0, { color: 0x454548, roughness: 0.95 });
+      addCyl(smokeSet, 0.01, 0.01, 0.1, 8, 0.045, 0.058, 0.02, { color: 0xf2f0eb, roughness: 0.85 }, Math.PI / 2, 0.45, 0);
+      addCyl(smokeSet, 0.0105, 0.0105, 0.03, 8, 0.08, 0.058, 0.05, { color: 0xd4945a, roughness: 0.85 }, Math.PI / 2, 0.45, 0);
+      addCyl(smokeSet, 0.009, 0.009, 0.012, 8, 0.012, 0.058, -0.012, { color: 0xff5a1f, emissive: 0xff3b00, emissiveIntensity: 1.5 }, Math.PI / 2, 0.45, 0);
+      const cigPack = new THREE.Group();
+      cigPack.position.set(-0.2, 0.02, -0.02);
+      cigPack.rotation.y = 0.28;
+      addBox(cigPack, 0.12, 0.036, 0.18, 0, 0, 0, { color: 0xf0eee8, roughness: 0.55 });
+      addBox(cigPack, 0.122, 0.038, 0.06, 0, 0.001, -0.06, { color: 0x9e1b1b, roughness: 0.55 });
+      smokeSet.add(cigPack);
+      desk.add(smokeSet);
+
+      // Amber Pill Bottle + 3 scattered pills
+      const pillSet = new THREE.Group();
+      pillSet.position.set(0.06, 1.1, 0.42);
+      addCyl(pillSet, 0.056, 0.056, 0.15, 12, 0, 0.075, 0, { color: 0xd97318, roughness: 0.25, transparent: true, opacity: 0.88 });
+      addCyl(pillSet, 0.05, 0.05, 0.065, 12, 0, 0.04, 0, { color: 0xf0eee8, roughness: 0.7 });
+      addCyl(pillSet, 0.06, 0.06, 0.028, 12, 0, 0.105, 0, { color: 0xf4f2ec, roughness: 0.6 });
+      addCyl(pillSet, 0.062, 0.062, 0.04, 12, 0, 0.17, 0, { color: 0xf5f5f5, roughness: 0.45 });
+      addCyl(pillSet, 0.017, 0.017, 0.014, 10, 0.11, 0.008, 0.05, { color: 0xffffff, roughness: 0.3 });
+      addCyl(pillSet, 0.015, 0.015, 0.04, 8, 0.08, 0.012, 0.11, { color: 0x6ca6d9, roughness: 0.3 }, 0, 0.6, Math.PI / 2);
+      addCyl(pillSet, 0.018, 0.018, 0.014, 10, 0.16, 0.008, -0.02, { color: 0xf6f6f2, roughness: 0.35 });
+      desk.add(pillSet);
+
+      // Loose center papers
+      addBox(desk, 0.36, 0.016, 0.26, -0.78, 1.105, 0.08, { color: 0xdcd4bf }, 0, 0.22, 0);
+      addBox(desk, 0.34, 0.016, 0.24, 0.14, 1.105, 0.02, { color: 0xe3dcc8 }, 0, -0.15, 0);
+
+      // ---- RIGHT DESK BLOCK PROPS (Red Lantern, Desk Lamp, Hawaii Magazines, Folders, JW Black Label) ----
       const lantern = new THREE.Group();
-      lantern.position.set(0.68, 1.1, 0.98);
-      addCyl(lantern, 0.15, 0.16, 0.16, 10, 0, 0.08, 0, { color: 0xc92626, roughness: 0.4 });
+      lantern.position.set(0.68, 1.1, 0.28);
+      addCyl(lantern, 0.145, 0.155, 0.15, 10, 0, 0.075, 0, { color: 0xc92626, roughness: 0.4 });
       const lanternGlowMat = new THREE.MeshStandardMaterial({
         color: 0xffd28a,
         emissive: 0xff5a1f,
-        emissiveIntensity: 2.0,
+        emissiveIntensity: 2.05,
         roughness: 0.2
       });
-      addCyl(lantern, 0.12, 0.12, 0.24, 10, 0, 0.27, 0, lanternGlowMat);
-      addCyl(lantern, 0.17, 0.15, 0.08, 10, 0, 0.42, 0, { color: 0xc92626, roughness: 0.4 });
+      addCyl(lantern, 0.115, 0.115, 0.23, 10, 0, 0.26, 0, lanternGlowMat);
+      addCyl(lantern, 0.165, 0.145, 0.075, 10, 0, 0.41, 0, { color: 0xc92626, roughness: 0.4 });
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        addCyl(lantern, 0.01, 0.01, 0.28, 6, Math.cos(a) * 0.135, 0.27, Math.sin(a) * 0.135, { color: 0x3b2a2a, metalness: 0.7 });
+      }
       desk.add(lantern);
 
-      // Messy scattered papers, manila folders & small radio clutter on desk
-      addBox(desk, 0.42, 0.02, 0.3, -0.35, 1.11, 0.34, { color: 0xd8d1be }, 0, 0.25, 0);
-      addBox(desk, 0.38, 0.02, 0.28, 0.28, 1.11, -0.32, { color: 0xe3dcc8 }, 0, -0.18, 0);
-      addBox(desk, 0.46, 0.1, 0.34, 1.04, 1.15, 0.72, { color: 0xb8964e, roughness: 0.9 }, 0, 0.12, 0); // thick yellow folder stack
-      addBox(desk, 0.36, 0.06, 0.26, 1.02, 1.23, 0.7, { color: 0xc9bfab }, 0, -0.06, 0);
-      addBox(desk, 0.24, 0.08, 0.18, 0.26, 1.14, 0.72, { color: 0x3b2a22 }); // leather pouch
+      // Articulated Warm Desk Lamp
+      const deskLamp = new THREE.Group();
+      deskLamp.position.set(1.22, 1.1, -0.96);
+      deskLamp.rotation.y = -0.65;
+      addCyl(deskLamp, 0.14, 0.16, 0.05, 12, 0, 0.025, 0, { color: 0x26292e, metalness: 0.65 });
+      addCyl(deskLamp, 0.022, 0.022, 0.42, 8, -0.02, 0.24, -0.02, { color: 0x353940, metalness: 0.7 }, 0, 0, -0.25);
+      addCyl(deskLamp, 0.02, 0.02, 0.36, 8, 0.14, 0.52, 0.02, { color: 0x353940, metalness: 0.7 }, 0.35, 0, 0.58);
+      addCyl(deskLamp, 0.06, 0.15, 0.18, 12, 0.28, 0.52, 0.1, { color: 0x3c4047, metalness: 0.55 }, 0.55, 0, 0.22);
+      const deskLampBulbMat = new THREE.MeshStandardMaterial({
+        color: 0xfff4d4,
+        emissive: 0xffc666,
+        emissiveIntensity: 2.2,
+        roughness: 0.15
+      });
+      const dBulb = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 10), deskLampBulbMat);
+      dBulb.position.set(0.3, 0.46, 0.13);
+      deskLamp.add(dBulb);
+      desk.add(deskLamp);
+
+      // Multiple Opened & Scattered HAWAII Travel Magazines
+      addBox(desk, 0.54, 0.018, 0.38, 0.84, 1.108, -0.34, { map: hawaiiOpenTex, roughness: 0.55 }, 0, -0.32, 0);
+      addBox(desk, 0.48, 0.018, 0.34, 1.06, 1.124, -0.66, { map: hawaiiSunsetTex, roughness: 0.52 }, 0, 0.28, 0);
+      addBox(desk, 0.32, 0.02, 0.42, 0.64, 1.11, -0.78, { map: hawaiiCoverTex, roughness: 0.42 }, 0, -0.58, 0);
+      addBox(desk, 0.38, 0.015, 0.28, 1.12, 1.108, 0.02, { map: hawaiiOpenTex, roughness: 0.55 }, 0, 0.44, 0);
+
+      // Thick yellow/manila folder stack
+      addBox(desk, 0.46, 0.1, 0.34, 0.96, 1.15, -1.08, { color: 0xb8964e, roughness: 0.9 }, 0, 0.12, 0);
+      addBox(desk, 0.36, 0.06, 0.26, 0.94, 1.23, -1.06, { color: 0xc9bfab }, 0, -0.06, 0);
+
+      // FULL Johnnie Walker Black Label square bottle + rocks glass
+      const whiskeySet = new THREE.Group();
+      whiskeySet.position.set(1.16, 1.1, 0.42);
+      addBox(whiskeySet, 0.15, 0.32, 0.15, 0, 0.16, 0, { color: 0x3b1b06, roughness: 0.14, metalness: 0.08, transparent: true, opacity: 0.95 });
+      addBox(whiskeySet, 0.162, 0.175, 0.162, 0, 0.155, 0, { map: jwLabelTex, roughness: 0.35 });
+      addBox(whiskeySet, 0.156, 0.042, 0.156, 0, 0.325, 0, { color: 0x5c2c0a, roughness: 0.12, transparent: true, opacity: 0.85 });
+      addCyl(whiskeySet, 0.034, 0.052, 0.125, 8, 0, 0.405, 0, { color: 0x3b1b06, roughness: 0.14 });
+      addCyl(whiskeySet, 0.04, 0.04, 0.062, 8, 0, 0.485, 0, { color: 0x111114, roughness: 0.3, metalness: 0.4 });
+      addCyl(whiskeySet, 0.064, 0.054, 0.12, 10, 0.19, 0.06, -0.1, { color: 0xd9e8ee, roughness: 0.1, transparent: true, opacity: 0.46 });
+      addCyl(whiskeySet, 0.052, 0.048, 0.055, 10, 0.19, 0.038, -0.1, { color: 0xd98723, roughness: 0.15, transparent: true, opacity: 0.9 });
+      desk.add(whiskeySet);
+
       room.add(desk);
 
-      // **MUST-HAVE: BLACK SWIVEL OFFICE CHAIR (검정색 회전의자) right behind the desk!**
+      // **BLACK SWIVEL OFFICE CHAIR tucked neatly inside the ㄷ-shaped desk recess!**
       const chair = new THREE.Group();
-      chair.position.set(-0.22, 0, -1.48);
-      chair.rotation.y = 0.28;
-      // 5-star caster base
+      chair.position.set(-0.55, 0, -1.04);
+      chair.rotation.y = 0.24;
       addCyl(chair, 0.055, 0.065, 0.56, 8, 0, 0.38, 0, { color: 0x1d1f24, metalness: 0.7 });
       for (let i = 0; i < 5; i++) {
         const ang = (i / 5) * Math.PI * 2;
@@ -733,66 +1590,73 @@
         spoke.rotation.y = ang;
         addCyl(chair, 0.045, 0.045, 0.04, 8, Math.sin(ang) * 0.4, 0.08, Math.cos(ang) * 0.4, { color: 0x111214 }, 0, 0, Math.PI / 2);
       }
-      // Seat cushion (matte black leather)
       addBox(chair, 0.76, 0.14, 0.72, 0, 0.68, 0, { color: 0x17181c, roughness: 0.55 });
-      // Tufted segmented high backrest
       addBox(chair, 0.72, 0.88, 0.14, 0, 1.18, -0.32, { color: 0x16171b, roughness: 0.52 }, -0.08, 0, 0);
       addBox(chair, 0.64, 0.2, 0.05, 0, 1.4, -0.25, { color: 0x22242a, roughness: 0.5 }, -0.08, 0, 0);
       addBox(chair, 0.64, 0.2, 0.05, 0, 1.14, -0.23, { color: 0x22242a, roughness: 0.5 }, -0.08, 0, 0);
       addBox(chair, 0.64, 0.18, 0.05, 0, 0.9, -0.21, { color: 0x22242a, roughness: 0.5 }, -0.08, 0, 0);
-      // Armrests
       addBox(chair, 0.07, 0.28, 0.07, -0.4, 0.82, -0.06, { color: 0x1f2126, metalness: 0.6 });
       addBox(chair, 0.07, 0.28, 0.07, 0.4, 0.82, -0.06, { color: 0x1f2126, metalness: 0.6 });
       addBox(chair, 0.1, 0.05, 0.48, -0.4, 0.97, 0.04, { color: 0x1a1c21, roughness: 0.6 });
       addBox(chair, 0.1, 0.05, 0.48, 0.4, 0.97, 0.04, { color: 0x1a1c21, roughness: 0.6 });
       room.add(chair);
 
-      // Small Wooden Side Table + Extra Whiskey Bottle & Cup (front right of desk)
+      // -------------------------------------------------------------
+      // **USER REQ #2: WOODEN SIDE TABLE (협탁) IN FRONT OF OLIVE-GREEN CAMPING CHAIR (초록색 캠핑용 간이의자)!**
+      // -------------------------------------------------------------
       const sideTab = new THREE.Group();
-      sideTab.position.set(1.22, 0, 1.42);
-      addBox(sideTab, 0.86, 0.08, 0.72, 0, 0.68, 0, { color: 0x5c3c28, roughness: 0.85 });
+      sideTab.position.set(2.14, 0, 0.36); // Closer to camera than campChair!
+      addBox(sideTab, 0.88, 0.08, 0.72, 0, 0.68, 0, { color: 0x624029, roughness: 0.84 });
+      addBox(sideTab, 0.76, 0.12, 0.6, 0, 0.58, 0, { color: 0x4d3220 });
       [[-0.35, -0.28], [0.35, -0.28], [-0.35, 0.28], [0.35, 0.28]].forEach(([lx, lz]) => {
         addBox(sideTab, 0.07, 0.62, 0.07, lx, 0.34, lz, { color: 0x452d1e });
       });
-      addCyl(sideTab, 0.06, 0.065, 0.32, 8, -0.14, 0.88, -0.08, { color: 0x486e39, roughness: 0.2, transparent: true, opacity: 0.88 });
-      addCyl(sideTab, 0.055, 0.05, 0.11, 8, 0.14, 0.78, 0.1, { color: 0xd0d6da, metalness: 0.5 });
+      // Green glass bottle + silver metal mug + small pill/cap on side table
+      addCyl(sideTab, 0.058, 0.064, 0.32, 8, -0.14, 0.88, -0.06, { color: 0x486e39, roughness: 0.2, transparent: true, opacity: 0.88 });
+      addCyl(sideTab, 0.025, 0.036, 0.1, 8, -0.14, 1.07, -0.06, { color: 0x486e39 });
+      addCyl(sideTab, 0.052, 0.048, 0.11, 8, 0.12, 0.78, 0.1, { color: 0xd0d6da, metalness: 0.55 });
+      addBox(sideTab, 0.04, 0.018, 0.04, 0.02, 0.73, -0.14, { color: 0x8cc2b0 });
       room.add(sideTab);
 
-      // Olive Green Folding Camping Chair (right side of room)
+      // Olive Green Folding Camping Chair DIRECTLY BEHIND sideTab (X-frame metal legs!)
       const campChair = new THREE.Group();
-      campChair.position.set(2.15, 0, 0.15);
-      campChair.rotation.y = -0.58;
-      addBox(campChair, 0.66, 0.06, 0.58, 0, 0.64, 0, { map: camoTex, roughness: 0.92 });
-      addBox(campChair, 0.66, 0.62, 0.06, 0, 0.98, -0.26, { color: 0x3b5230, roughness: 0.92 });
-      addBox(campChair, 0.08, 0.04, 0.52, -0.34, 0.88, -0.02, { color: 0x6e4e34 });
-      addBox(campChair, 0.08, 0.04, 0.52, 0.34, 0.88, -0.02, { color: 0x6e4e34 });
-      [[-0.3, -0.24], [0.3, -0.24], [-0.3, 0.24], [0.3, 0.24]].forEach(([lx, lz]) => {
-        addBox(campChair, 0.04, 0.62, 0.04, lx, 0.34, lz, { color: 0x22252a, metalness: 0.7 });
+      campChair.position.set(2.22, 0, -0.96); // Behind sideTab, in front of sliding cabinet!
+      campChair.rotation.y = -0.52;
+      addBox(campChair, 0.68, 0.06, 0.58, 0, 0.62, 0, { map: camoTex, roughness: 0.92 });
+      addBox(campChair, 0.68, 0.62, 0.06, 0, 0.96, -0.26, { color: 0x3b5430, roughness: 0.92 });
+      addBox(campChair, 0.08, 0.045, 0.54, -0.36, 0.86, -0.02, { color: 0x735234 });
+      addBox(campChair, 0.08, 0.045, 0.54, 0.36, 0.86, -0.02, { color: 0x735234 });
+      // X-frame folding dark metal legs
+      [-0.32, 0.32].forEach((lx) => {
+        addBox(campChair, 0.036, 0.72, 0.036, lx, 0.34, 0, { color: 0x22252a, metalness: 0.72 }, 0.65, 0, 0);
+        addBox(campChair, 0.036, 0.72, 0.036, lx, 0.34, 0, { color: 0x22252a, metalness: 0.72 }, -0.65, 0, 0);
       });
+      // Vertical backrest frame poles
+      addBox(campChair, 0.038, 0.68, 0.038, -0.34, 0.92, -0.26, { color: 0x22252a, metalness: 0.7 });
+      addBox(campChair, 0.038, 0.68, 0.038, 0.34, 0.92, -0.26, { color: 0x22252a, metalness: 0.7 });
       room.add(campChair);
 
       // Scattered Floor Debris: Loose Papers, Crushed Cans, Dark Snaking Cables
-      for (let i = 0; i < 16; i++) {
-        const px = -2.2 + rand() * 5.2;
-        const pz = -1.6 + rand() * 4.4;
+      for (let i = 0; i < 18; i++) {
+        const px = -2.4 + rand() * 5.8;
+        const pz = -1.6 + rand() * 4.5;
         addBox(room, 0.22 + rand() * 0.16, 0.015, 0.18 + rand() * 0.14, px, 0.13, pz, {
           color: rand() > 0.3 ? 0xd2cab4 : 0x9c8e72, roughness: 0.95
         }, 0, rand() * Math.PI, 0);
       }
-      // Small crushed cans / debris bits
       for (let i = 0; i < 8; i++) {
-        addBox(room, 0.09, 0.05, 0.09, -1.8 + rand() * 4.5, 0.14, 0.6 + rand() * 2.4, {
+        addBox(room, 0.09, 0.05, 0.09, -1.8 + rand() * 4.8, 0.14, 0.8 + rand() * 2.2, {
           color: rand() > 0.5 ? 0x3b3d42 : 0x6e4e36
         }, 0, rand() * 2, 0);
       }
-      // Loose floor cables snaking across front
-      addBox(room, 2.2, 0.025, 0.04, -1.6, 0.13, 1.85, { color: 0x16171a }, 0, 0.38, 0);
-      addBox(room, 1.8, 0.025, 0.04, -0.4, 0.13, 2.15, { color: 0x16171a }, 0, -0.22, 0);
+      addBox(room, 2.3, 0.025, 0.04, -1.7, 0.13, 1.95, { color: 0x16171a }, 0, 0.38, 0);
+      addBox(room, 1.9, 0.025, 0.04, -0.4, 0.13, 2.22, { color: 0x16171a }, 0, -0.22, 0);
+      addBox(room, 1.5, 0.025, 0.035, -2.6, 0.13, 0.9, { color: 0x16171a }, 0, -0.62, 0);
 
       // -------------------------------------------------------------
       // LIGHTING (Gritty warm-vs-cool atmospheric lighting!)
       // -------------------------------------------------------------
-      const hemi = new THREE.HemisphereLight(0x8899aa, 0x2a241c, 0.55);
+      const hemi = new THREE.HemisphereLight(0x8899aa, 0x2a241c, 0.58);
       scene.add(hemi);
 
       const dirLight = new THREE.DirectionalLight(0xcddae6, 0.72);
@@ -802,7 +1666,7 @@
       dirLight.shadow.mapSize.height = 1024;
       dirLight.shadow.camera.near = 2;
       dirLight.shadow.camera.far = 26;
-      const sc = 6.5;
+      const sc = 6.8;
       dirLight.shadow.camera.left = -sc;
       dirLight.shadow.camera.right = sc;
       dirLight.shadow.camera.top = sc;
@@ -812,38 +1676,49 @@
 
       // Warm Orange-Red Desk Lantern Light
       const lanternLight = new THREE.PointLight(0xff6b2b, 1.9, 6.2, 2);
-      lanternLight.position.set(0.45, 1.65, 0.45);
+      lanternLight.position.set(0.68, 1.65, 0.28);
       lanternLight.castShadow = true;
       scene.add(lanternLight);
 
+      // Warm Desk Lamp Light over the Hawaii magazines
+      const deskLampLight = new THREE.PointLight(0xffcb78, 1.35, 3.8, 2);
+      deskLampLight.position.set(1.06, 1.6, -1.02);
+      scene.add(deskLampLight);
+
       // Warm Golden Standing Lamp Light
-      const floorLampLight = new THREE.PointLight(0xffd27d, 1.85, 7.2, 2);
-      floorLampLight.position.set(2.95, 2.25, -2.0);
+      const floorLampLight = new THREE.PointLight(0xffd27d, 1.9, 7.5, 2);
+      floorLampLight.position.set(3.16, 2.28, -2.50);
       scene.add(floorLampLight);
 
-      // Shelf Oil Lantern Accent
-      const oilLight = new THREE.PointLight(0xffa947, 0.9, 4.2, 2);
-      oilLight.position.set(-1.5, 2.35, -3.15);
+      // Bulb-shaped lamp glow over back-left equipment shelf
+      const oilLight = new THREE.PointLight(0xffca6b, 1.7, 5.4, 2);
+      oilLight.position.set(-3.45, 2.55, 0.16);
       scene.add(oilLight);
 
       function applyLights() {
         if (lightsOn) {
-          hemi.intensity = 0.55;
+          hemi.intensity = 0.58;
           dirLight.intensity = 0.72;
           lanternLight.intensity = 1.9;
-          floorLampLight.intensity = 1.85;
-          oilLight.intensity = 0.9;
+          deskLampLight.intensity = 1.35;
+          floorLampLight.intensity = 1.9;
+          oilLight.intensity = 1.7;
+          bulbGlowMat.emissiveIntensity = 2.25;
+          deskLampBulbMat.emissiveIntensity = 2.2;
           tubeMat.emissiveIntensity = 1.5;
-          shadeMat.emissiveIntensity = 1.5;
-          lanternGlowMat.emissiveIntensity = 2.0;
+          shadeMat.emissiveIntensity = 1.55;
+          lanternGlowMat.emissiveIntensity = 2.05;
           lightBtn.textContent = '조명 ON';
           lightBtn.classList.add('active');
         } else {
           hemi.intensity = 0.16;
           dirLight.intensity = 0.18;
           lanternLight.intensity = 0.25;
+          deskLampLight.intensity = 0.0;
           floorLampLight.intensity = 0.0;
-          oilLight.intensity = 0.15;
+          oilLight.intensity = 0.0;
+          bulbGlowMat.emissiveIntensity = 0.08;
+          deskLampBulbMat.emissiveIntensity = 0.08;
           tubeMat.emissiveIntensity = 0.05;
           shadeMat.emissiveIntensity = 0.05;
           lanternGlowMat.emissiveIntensity = 0.35;
@@ -852,23 +1727,387 @@
         }
       }
 
-      // Pointer drag & zoom
+      // -------------------------------------------------------------
+      // INTERACTIVE INVESTIGATION HOTSPOTS (Sparkle Beacons + Raycaster)
+      // -------------------------------------------------------------
+      const inspectBackdrop = document.getElementById('inspectBackdrop');
+      const inspectTitle = document.getElementById('inspectTitle');
+      const inspectDesc = document.getElementById('inspectDesc');
+      const inspectCloseBtn = document.getElementById('inspectCloseBtn');
+
+      const encodeFile = name => `./${encodeURIComponent(name.normalize('NFC'))}`;
+      const SEO_PROFILE = {
+        front: {
+          versionLabel: 'VER.1',
+          photo: encodeFile('M1911 ver.1.jpg'),
+          placeholderTag: 'M1911 · VER.1',
+          name: '서상훈',
+          era: '(현재)',
+          bio: '폐허가 되어버린 대한민국, 즉 반도의 생존자. 631부대의 총사령관이자 서열 1위. 예측 불가능한 광기와 지독한 허무주의의 소유자. 방 안에서 권총을 입에 물고 자살 시도를 일삼을만큼 삶에 대한 애착과 희망이 없으며, 술만 축내며 살아가고 있던 중 지혜를 만난다.'
+        },
+        back: {
+          versionLabel: 'VER.2',
+          photo: encodeFile('M1911 ver.2.jpg'),
+          placeholderTag: 'M1911 · VER.2',
+          name: '서상훈',
+          era: '(과거)',
+          bio: '좀비 사태 발발 전, 대한민국 육군 8631부대 2중대장 지휘관이자 대위. 2016년 5월 24일, 좀비 사태가 발생한 뒤 민간인을 구조하며 3년의 시간을 보낸다. 정의롭고 침착한 성격의 소유자. 그러나 계속되는 구조 실패에 모든 걸 포기하고 미쳐버린 인간.'
+        }
+      };
+
+      const seoProfileBackdrop = document.getElementById('seoProfileBackdrop');
+      const seoFlipBtn = document.getElementById('seoFlipBtn');
+      const seoFlipCard = document.getElementById('seoFlipCard');
+      const seoFrontFace = document.getElementById('seoFrontFace');
+      const seoBackFace = document.getElementById('seoBackFace');
+      const seoVerBadge = document.getElementById('seoVerBadge');
+      const seoName = document.getElementById('seoName');
+      const seoEra = document.getElementById('seoEra');
+      const seoBio = document.getElementById('seoBio');
+      const seoCloseBtn = document.getElementById('seoCloseBtn');
+      let seoFlipped = false;
+
+      const SEO_SILHOUETTE = `<svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" style="opacity:0.75;"><rect x="6" y="2" width="4" height="4" fill="#d4d4d4"/><rect x="5" y="3" width="6" height="2" fill="#d4d4d4"/><rect x="4" y="8" width="8" height="2" fill="#d4d4d4"/><rect x="3" y="9" width="10" height="5" fill="#d4d4d4"/><rect x="2" y="11" width="12" height="3" fill="#b5b5b5"/></svg>`;
+
+      function renderSeoFace(el, side) {
+        el.innerHTML = '';
+        const img = document.createElement('img');
+        img.alt = `${side.name} ${side.era}`;
+        img.src = side.photo;
+        img.addEventListener('error', () => {
+          el.innerHTML = `<div class="seo-placeholder">${SEO_SILHOUETTE}<div class="seo-ph-tag">${side.placeholderTag}</div><div class="seo-ph-sub">${side.name} ${side.era}</div></div>`;
+        });
+        el.appendChild(img);
+      }
+
+      function renderSeoProfile() {
+        const side = seoFlipped ? SEO_PROFILE.back : SEO_PROFILE.front;
+        seoFlipCard.classList.toggle('is-flipped', seoFlipped);
+        seoVerBadge.textContent = side.versionLabel;
+        seoName.textContent = side.name;
+        seoEra.textContent = side.era;
+        seoBio.textContent = side.bio;
+      }
+
+      renderSeoFace(seoFrontFace, SEO_PROFILE.front);
+      renderSeoFace(seoBackFace, SEO_PROFILE.back);
+      renderSeoProfile();
+
+      function openSeoProfileModal() {
+        seoFlipped = false;
+        renderSeoProfile();
+        seoProfileBackdrop.classList.add('open');
+      }
+
+      function closeSeoProfileModal() {
+        seoProfileBackdrop.classList.remove('open');
+      }
+
+      seoFlipBtn.addEventListener('click', () => {
+        seoFlipped = !seoFlipped;
+        renderSeoProfile();
+      });
+      seoCloseBtn.addEventListener('click', closeSeoProfileModal);
+      seoProfileBackdrop.addEventListener('click', e => {
+        if (e.target === seoProfileBackdrop) closeSeoProfileModal();
+      });
+
+      function openInspectModal(data) {
+        if (data.isProfileCard) {
+          openSeoProfileModal();
+          return;
+        }
+        inspectTitle.textContent = data.title;
+        inspectDesc.textContent = data.desc;
+        inspectBackdrop.classList.add('open');
+      }
+
+      function closeInspectModal() {
+        inspectBackdrop.classList.remove('open');
+      }
+
+      inspectCloseBtn.addEventListener('click', closeInspectModal);
+      inspectBackdrop.addEventListener('click', e => {
+        if (e.target === inspectBackdrop) closeInspectModal();
+      });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeInspectModal();
+          closeSeoProfileModal();
+        }
+      });
+
+      // Crisp 4-point sparkle sprite texture
+      function makeSparkleTex() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const cx = c.getContext('2d');
+        const g = cx.createRadialGradient(32, 32, 2, 32, 32, 30);
+        g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        g.addColorStop(0.28, 'rgba(255, 238, 168, 0.95)');
+        g.addColorStop(0.6, 'rgba(255, 90, 90, 0.35)');
+        g.addColorStop(1, 'rgba(255, 0, 0, 0)');
+        cx.fillStyle = g;
+        cx.fillRect(0, 0, 64, 64);
+
+        // Sharp pixel-ish 4-point star
+        cx.fillStyle = '#ffffff';
+        cx.beginPath();
+        cx.moveTo(32, 4);
+        cx.lineTo(36, 28);
+        cx.lineTo(60, 32);
+        cx.lineTo(36, 36);
+        cx.lineTo(32, 60);
+        cx.lineTo(28, 36);
+        cx.lineTo(4, 32);
+        cx.lineTo(28, 28);
+        cx.closePath();
+        cx.fill();
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      // Special red warning triangle with white exclamation mark (for Seo Sang-hoon profile chair)
+      function makeRedWarningTex() {
+        const c = document.createElement('canvas');
+        c.width = 96;
+        c.height = 96;
+        const cx = c.getContext('2d');
+
+        // Soft crimson outer halo
+        const g = cx.createRadialGradient(48, 52, 6, 48, 52, 44);
+        g.addColorStop(0, 'rgba(255, 0, 0, 0.55)');
+        g.addColorStop(0.65, 'rgba(255, 0, 0, 0.22)');
+        g.addColorStop(1, 'rgba(255, 0, 0, 0)');
+        cx.fillStyle = g;
+        cx.fillRect(0, 0, 96, 96);
+
+        // Rounded red warning triangle
+        cx.beginPath();
+        cx.moveTo(48, 12);
+        cx.lineTo(84, 78);
+        cx.lineTo(12, 78);
+        cx.closePath();
+        cx.lineJoin = 'round';
+        cx.lineWidth = 10;
+        cx.strokeStyle = '#ff0000';
+        cx.stroke();
+        cx.fillStyle = '#ff0000';
+        cx.fill();
+
+        // Crisp subtle inner dark edge for punch
+        cx.lineWidth = 2;
+        cx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        cx.stroke();
+
+        // Pure white exclamation mark (!)
+        cx.fillStyle = '#ffffff';
+        cx.fillRect(43, 31, 10, 25);
+        cx.fillRect(43, 62, 10, 10);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      const sparkleTex = makeSparkleTex();
+      const redWarningTex = makeRedWarningTex();
+      const interactTargets = [];
+      const sparkleSprites = [];
+
+      const INSPECT_ITEMS = [
+        {
+          id: 'pills',
+          group: pillSet,
+          sparkleOffset: new THREE.Vector3(0.03, 0.42, 0.02),
+          title: '정체불명의 약',
+          desc: '2소대가 수색도중 가져온 약. 감기약? 독약? 무슨 약인지는 일부 부대원과 서대위만이 알고있다. 가끔씩 서대위가 지혜에게 주느라 약이 줄어들고 있다는데⋯'
+        },
+        {
+          id: 'tpRoll',
+          group: tpRoll,
+          sparkleOffset: new THREE.Vector3(0.0, 0.42, 0.0),
+          title: '두루마리 휴지',
+          desc: '서대위가 방 안에서 자주 사용한다. ⋯왜?'
+        },
+        {
+          id: 'bible',
+          group: bible,
+          sparkleOffset: new THREE.Vector3(0.0, 0.38, 0.0),
+          title: '성경',
+          desc: '성경책. 욥기 24장이 펼쳐져있다. 어둠을 틈타 집을 뚫는 자는 낮에는 잠그고 있으므로 광명을 알지 못하나니 그들은 아침을 죽음의 그늘 같이 여기니 죽음의 그늘의 두려움을 앎이니라'
+        },
+        {
+          id: 'm1911',
+          group: m1911,
+          sparkleParent: desk,
+          sparkleOffset: new THREE.Vector3(-0.98, 1.48, 0.24),
+          hitOffset: new THREE.Vector3(0.12, 0, 0),
+          title: '서대위의 권총',
+          desc: '콜트 M1911 권총. 서대위의 개인화기. 방에서 홀로 자주 총을 만지는 듯하다. 혼자 총으로 무얼 할까?'
+        },
+        {
+          id: 'whiskey',
+          group: whiskeySet,
+          sparkleOffset: new THREE.Vector3(0.0, 0.72, 0.0),
+          title: '조니워커 블랙라벨',
+          desc: '김이병이 식량창고에서 몰래 빼돌려 가져온 위스키.'
+        },
+        {
+          id: 'posters',
+          group: room,
+          sparkleParent: room,
+          sparkleOffset: new THREE.Vector3(-0.62, 2.55, -D / 2 + 0.28),
+          hitOffset: new THREE.Vector3(-0.62, 2.50, -D / 2 + 0.14),
+          hitRadius: 0.65,
+          skipTraverse: true,
+          title: '포스터',
+          desc: '소주광고 포스터와 바닷가 사진들. 서대위는 사진을 바라보며 멍 때릴 때가 많다.'
+        },
+        {
+          id: 'travelMagazines',
+          group: desk,
+          sparkleParent: desk,
+          sparkleOffset: new THREE.Vector3(0.86, 1.46, -0.46),
+          hitOffset: new THREE.Vector3(0.86, 1.18, -0.46),
+          hitRadius: 0.48,
+          skipTraverse: true,
+          title: '여행잡지',
+          desc: '다양한 여행지 잡지가 있다. 하와이 관련 잡지가 많다. 지혜가 바다를 보고 싶다고 말한 뒤로 서적이 점점 생겨났다.'
+        },
+        {
+          id: 'snowGlobe',
+          group: equipRack,
+          sparkleParent: equipRack,
+          sparkleOffset: new THREE.Vector3(0.18, 2.08, 0.20),
+          hitOffset: new THREE.Vector3(0.18, 1.76, 0.20),
+          hitRadius: 0.36,
+          skipTraverse: true,
+          title: '스노우볼',
+          desc: '수색대가 가져온 물건. 무언가 중대한 결정을 내리기 위해 고민하는 순간 뜬금없이 흔들어 점괘를 읽어보기도 한다.'
+        },
+        {
+          id: 'megaphone',
+          group: mega,
+          sparkleParent: equipRack,
+          sparkleOffset: new THREE.Vector3(0.72, 1.54, 0.22),
+          hitRadius: 0.32,
+          title: '메가폰',
+          desc: '숨바꼭질 게임장에서의 연설, 혹은 부대 내에 공지를 할 경우 사용한다.\n"아, 아아. 제가 좋은 소식 하나 갖고 왔어요. 오늘 밤은 숨바꼭질 무제한! 24시간 풀개방!"'
+        },
+        {
+          id: 'seoChair',
+          group: chair,
+          sparkleOffset: new THREE.Vector3(0.0, 2.02, 0.04),
+          hitOffset: new THREE.Vector3(0.0, 1.05, 0.0),
+          hitRadius: 0.62,
+          isProfileCard: true,
+          isWarningMarker: true,
+          title: '서상훈 프로필',
+          desc: ''
+        }
+      ];
+
+      INSPECT_ITEMS.forEach((item, idx) => {
+        // Billboard glowing sparkle sprite
+        const sMat = new THREE.SpriteMaterial({
+          map: item.isWarningMarker ? redWarningTex : sparkleTex,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false
+        });
+        const sprite = new THREE.Sprite(sMat);
+        sprite.position.copy(item.sparkleOffset);
+        const initScale = item.isWarningMarker ? 0.56 : 0.36;
+        sprite.scale.set(initScale, initScale, 1);
+        sprite.renderOrder = item.isWarningMarker ? 1000 : 999;
+        sprite.userData = {
+          inspect: item,
+          baseY: item.sparkleOffset.y,
+          baseScale: initScale,
+          phase: idx * 2.1,
+          hovered: false
+        };
+        (item.sparkleParent || item.group).add(sprite);
+        sparkleSprites.push(sprite);
+        interactTargets.push(sprite);
+
+        // Generous invisible hit sphere for easy clicking
+        const hitGeo = new THREE.SphereGeometry(item.hitRadius || 0.34, 8, 8);
+        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+        const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+        if (item.hitOffset) {
+          hitMesh.position.copy(item.hitOffset);
+        } else {
+          hitMesh.position.set(0, 0.16, 0);
+        }
+        hitMesh.userData = { inspect: item };
+        item.group.add(hitMesh);
+        interactTargets.push(hitMesh);
+
+        // Tag original meshes too so clicking the actual object works (skip broad parent groups)
+        if (!item.skipTraverse) {
+          item.group.traverse(child => {
+            if (child.isMesh && child !== hitMesh) {
+              child.userData.inspect = item;
+              interactTargets.push(child);
+            }
+          });
+        }
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      let downX = 0;
+      let downY = 0;
+      let movedDist = 0;
+
+      function pickInspectItem(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(interactTargets, false);
+        return hits.length ? hits[0].object.userData.inspect : null;
+      }
+
+      // Pointer drag, hover cursor, click-to-inspect & zoom
       canvas.addEventListener('pointerdown', e => {
         isDragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
+        downX = e.clientX;
+        downY = e.clientY;
+        movedDist = 0;
         canvas.setPointerCapture(e.pointerId);
       });
       canvas.addEventListener('pointermove', e => {
-        if (!isDragging) return;
+        if (!isDragging) {
+          const hoveredItem = pickInspectItem(e.clientX, e.clientY);
+          canvas.style.cursor = hoveredItem ? 'pointer' : 'grab';
+          sparkleSprites.forEach(sp => {
+            sp.userData.hovered = Boolean(hoveredItem && sp.userData.inspect.id === hoveredItem.id);
+          });
+          return;
+        }
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
+        movedDist += Math.hypot(dx, dy);
         lastX = e.clientX;
         lastY = e.clientY;
         goal.theta -= dx * 0.0075;
         goal.phi = Math.max(0.32, Math.min(1.42, goal.phi - dy * 0.0065));
       });
-      const endDrag = () => { isDragging = false; };
+      const endDrag = e => {
+        if (isDragging && movedDist < 7 && e && e.type === 'pointerup') {
+          const hitItem = pickInspectItem(e.clientX, e.clientY);
+          if (hitItem) openInspectModal(hitItem);
+        }
+        isDragging = false;
+      };
       canvas.addEventListener('pointerup', endDrag);
       canvas.addEventListener('pointercancel', endDrag);
       canvas.addEventListener('wheel', e => {
@@ -914,10 +2153,25 @@
         );
         camera.lookAt(view.target);
 
-        // Subtle warm flicker on desk lantern
         if (lightsOn) {
           lanternLight.intensity = 1.85 + Math.sin(t * 0.009) * 0.12 + Math.sin(t * 0.023) * 0.06;
         }
+
+        snowFlakes.forEach(sf => {
+          const d = sf.userData;
+          const a = d.ang + t * d.spd;
+          const y = 0.145 + ((d.yBase - 0.145 + t * 0.00003) % 0.15);
+          sf.position.set(Math.cos(a) * d.rad, y, Math.sin(a) * d.rad);
+        });
+
+        sparkleSprites.forEach(sp => {
+          const d = sp.userData;
+          const pulse = 0.85 + Math.sin(t * 0.006 + d.phase) * 0.24;
+          const hoverBoost = d.hovered ? 1.38 : 1.0;
+          const sc = (d.baseScale || 0.34) * pulse * hoverBoost;
+          sp.scale.set(sc, sc, 1);
+          sp.position.y = d.baseY + Math.sin(t * 0.004 + d.phase) * 0.055;
+        });
 
         renderer.render(scene, camera);
         requestAnimationFrame(animate);
